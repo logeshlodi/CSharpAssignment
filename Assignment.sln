@@ -3,9 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.5.33516.290
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarOnRent", "CarOnRent\CarOnRent.csproj", "{39B31C1E-7CDD-42B2-91DB-4B39D7CE0F61}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "1.CarOnRent", "CarOnRent\1.CarOnRent.csproj", "{39B31C1E-7CDD-42B2-91DB-4B39D7CE0F61}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SeleniumFormRegistration", "SeleniumFormRegistration\SeleniumFormRegistration.csproj", "{B5FF7F14-256F-44ED-A142-C33E79E91280}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "2.SeleniumFormRegistration", "SeleniumFormRegistration\2.SeleniumFormRegistration.csproj", "{B5FF7F14-256F-44ED-A142-C33E79E91280}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "3.SeleniumActionsClass", "SeleniumActionsClass\3.SeleniumActionsClass.csproj", "{5655B316-8519-4E93-80E3-5D7134AEB1C6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{B5FF7F14-256F-44ED-A142-C33E79E91280}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B5FF7F14-256F-44ED-A142-C33E79E91280}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B5FF7F14-256F-44ED-A142-C33E79E91280}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5655B316-8519-4E93-80E3-5D7134AEB1C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5655B316-8519-4E93-80E3-5D7134AEB1C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5655B316-8519-4E93-80E3-5D7134AEB1C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5655B316-8519-4E93-80E3-5D7134AEB1C6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
