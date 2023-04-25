@@ -14,7 +14,7 @@ namespace eCommerceTDD_Approach
             // Create and configure log targets
             FileTarget fileTarget = new FileTarget()
             {
-                FileName = "log.txt", // Specify the log file name and path
+                FileName = "E:/Udemy-Courses/Selenium C#/Assignment/eCommerceTDD_Approach/Logs/log.txt", // Specify the log file name and path
                 Layout = "${longdate} ${level} ${message} ${exception:format=ToString}" // Specify the log output format
             };
 
