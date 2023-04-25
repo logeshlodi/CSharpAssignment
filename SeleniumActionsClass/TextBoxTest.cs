@@ -20,6 +20,17 @@ namespace SeleniumActionsClass
 
             // Maximize the browser window
             driver.Manage().Window.Maximize();
+
+            // Close dynamic ads by clicking on close button, if exists
+            try
+            {
+                IWebElement closeButton = driver.FindElement(By.CssSelector(".dismiss-button"));
+                closeButton.Click();
+            }
+            catch (NoSuchElementException)
+            {
+                // Dynamic ads not found, continue with test
+            }
         }
 
         [TestMethod]
@@ -40,15 +51,12 @@ namespace SeleniumActionsClass
                 .KeyDown(Keys.Control).SendKeys("c").KeyUp(Keys.Control)
                 .MoveToElement(permanentAddressField).Click()
                 .KeyDown(Keys.Control).SendKeys("v").KeyUp(Keys.Control)
-                .Build().Perform();
+                .Build().Perform();          
 
             // Click on submit button
             IWebElement submitButton = driver.FindElement(By.Id("submit"));
             submitButton.Click();
 
-            // Accept the alert
-            IAlert alert = driver.SwitchTo().Alert();
-            alert.Accept();
         }
 
         [TestCleanup]
