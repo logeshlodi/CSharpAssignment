@@ -1,4 +1,5 @@
-﻿using eCommerceTDD_Approach;
+﻿using AventStack.ExtentReports;
+using eCommerceTDD_Approach;
 using NLog;
 using NUnit.Framework;
 using OpenQA.Selenium;
@@ -16,6 +17,7 @@ namespace eCommerceTDD_Approach
         private CartPage cartPage;
         private CheckoutPage checkoutPage;
         private BasePage basePage;
+        private TestData testData;
 
         private static Logger logger = LogManager.GetCurrentClassLogger();
 
@@ -35,27 +37,38 @@ namespace eCommerceTDD_Approach
 
             // Navigate to the demo e-commerce site
             driver.Navigate().GoToUrl("https://demowebshop.tricentis.com/");
+
+            // Create an object of TestData class
+            testData = new TestData("logesh0793.v@gmail.com", "Test@123", "14.1-inch Laptop");
+
+            // Create the Extent Report instance
+            Report.InitializeReport();   
+
         }
 
         [Test]
         public void Test_AddToCartAndCheckout()
         {
+
             try
             {
+                // Create a test in the Extent Report
+                Report.CreateTest("MyTestMethod");
+
                 // Red: Verify the title of the website
-                Assert.AreEqual("Demo Web Shop", driver.Title);
+                Assert.AreEqual("Demo Web Shop", (driver.Title));
 
                 // Red: Click on login button and enter valid credentials
                 loginPage.ClickLoginLink();
-                loginPage.EnterUsername("logesh0793.v@gmail.com");
-                loginPage.EnterPassword("Test@123");
+                loginPage.EnterUsername(testData.Username);
+                loginPage.EnterPassword(testData.Password);
                 loginPage.ClickLoginSubmitButton();
 
                 // Red: Verify that login is successful
                 //Assert.IsTrue(loginPage.IsLoginSuccessMessageDisplayed());
 
                 // Red: Search for an item
-                searchPage.SearchItem("14.1-inch Laptop");
+                searchPage.SearchItem(testData.SearchItem);
                 searchPage.ClickSearchButton();
 
                 // Red: Add the item to the cart
@@ -103,9 +116,21 @@ namespace eCommerceTDD_Approach
                 // Red: Verify that order is placed successfully
                 Assert.IsTrue(orderNumber.Contains("Order"));
 
+                checkoutPage.ClickReviewOrderInfoLink();
+
+                checkoutPage.ReviewOrderInfo("14.1-inch Laptop");
+
                 // Green: All test steps passed
 
                 // Refactor: Update the test data, test steps, and assertions as needed
+
+                // Log test steps with different statuses
+                Report.Log(Status.Info, "Step 1", "Details of step 1");
+                Report.Log(Status.Pass, "Step 2", "Details of step 2");
+                Report.Log(Status.Fail, "Step 3", "Details of step 3");
+
+                // End the test and flush the report
+                Report.FlushReport();
             }
             catch (Exception ex)
             {

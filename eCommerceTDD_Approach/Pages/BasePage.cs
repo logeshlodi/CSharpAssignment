@@ -1,5 +1,6 @@
 ﻿using OpenQA.Selenium;
 using NUnit.Framework;
+using System.Configuration;
 
 namespace eCommerceTDD_Approach
 {

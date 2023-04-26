@@ -95,5 +95,18 @@ namespace eCommerceTDD_Approach
             // Get the order number from the order confirmation page
             return driver.FindElement(By.XPath("//ul[@class='details']/li[1]")).Text;
         }
+
+        public void ClickReviewOrderInfoLink()
+        {
+            // Verify the order details
+            driver.FindElement(By.XPath("//a[contains(.,'Click here for order details.')]")).Click();
+            utility.WaitForElementToBeVisible(By.XPath("//h1[contains(.,'Order information')]"), 10);
+        }
+
+        public bool ReviewOrderInfo(string itemName)
+        {
+            // Verify the Item that ordered 
+            return driver.FindElement(By.XPath($"//a[contains(.,'{itemName}')]")).Displayed;
+        }
     }
 }

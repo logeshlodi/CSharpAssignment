@@ -11,8 +11,11 @@ namespace eCommerceTDD_Approach
         // Initialize the extent report
         public static void InitializeReport()
         {
+            string reportPath = @"E:\Udemy-Courses\Selenium C#\Assignment\eCommerceTDD_Approach\Reports\";
+            string reportFileName = "ExtentReport.html";
+
             // Define the extent report configuration
-            var htmlReporter = new ExtentJsonFormatter("path_to_report_file.html");
+            var htmlReporter = new ExtentJsonFormatter(reportPath + reportFileName);
             extent = new ExtentReports();
             extent.AttachReporter(htmlReporter);
         }
