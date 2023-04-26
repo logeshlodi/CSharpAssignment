@@ -4,16 +4,46 @@
 # https://aka.ms/yaml
 
 trigger:
-- master
+  branches:
+    exclude:
+      - '*'
 
-pool:
-  vmImage: ubuntu-latest
+pr:
+  branches:
+    exclude:
+      - '*'
 
-steps:
-- script: echo Hello, world!
-  displayName: 'Run a one-line script'
+jobs:
+- job: Build
+  displayName: 'Build and Test'
+  pool:
+    vmImage: 'ubuntu-latest'
+  steps:
+  - checkout: self
+    submodules: recursive
+  - task: UseDotNet@2
+    displayName: 'Install .NET Core SDK'
+    inputs:
+      version: '3.1.x'
+  - script: dotnet restore
+    displayName: 'Restore NuGet packages'
+  - script: dotnet build --configuration Release
+    displayName: 'Build the project'
+  - script: dotnet test --configuration Release --collect:"XPlat Code Coverage"
+    displayName: 'Run tests'
+  - script: dotnet publish --configuration Release --output ./publish
+    displayName: 'Publish artifacts'
 
-- script: |
-    echo Add other tasks to build, test, and deploy your project.
-    echo See https://aka.ms/yaml
-  displayName: 'Run a multi-line script'
+- job: Deploy
+  displayName: 'Deploy to Azure App Service'
+  dependsOn: Build
+  pool:
+    vmImage: 'ubuntu-latest'
+  condition: eq(variables['Build.Reason'], 'Manual')
+  steps:
+  - checkout: self
+    submodules: recursive
+  - script: |
+      az webapp create --name <your-app-name> --resource-group <your-resource-group-name> --plan <your-app-service-plan-name> --sku B1
+      az webapp deployment source config-zip --src ./publish/*.zip --name <your-app-name> --resource-group <your-resource-group-name>
+    displayName: 'Deploy to Azure App Service'
