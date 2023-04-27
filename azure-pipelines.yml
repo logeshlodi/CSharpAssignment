@@ -44,6 +44,6 @@ jobs:
   - checkout: self
     submodules: recursive
   - script: |
-      az webapp create --name <your-app-name> --resource-group <your-resource-group-name> --plan <your-app-service-plan-name> --sku B1
-      az webapp deployment source config-zip --src ./publish/*.zip --name <your-app-name> --resource-group <your-resource-group-name>
+      az webapp create --name <logesh> --resource-group <my-resource-group-123> --plan <d630a995-c7ac-42b5-b684-84dac7e9d7e1> --sku B1
+      az webapp deployment source config-zip --src ./publish/*.zip --name <logesh> --resource-group <my-resource-group-123>
     displayName: 'Deploy to Azure App Service'
