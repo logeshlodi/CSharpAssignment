@@ -27,7 +27,7 @@ namespace eCommerceTDD_Approach
         public void TakeScreenshot(string screenshotName)
         {
             // Convert driver to ITakesScreenshot interface
-            ITakesScreenshot screenshotDriver = driver as ITakesScreenshot;
+            ITakesScreenshot screenshotDriver = (ITakesScreenshot)driver;
 
             // Capture the screenshot
             Screenshot screenshot = screenshotDriver.GetScreenshot();
