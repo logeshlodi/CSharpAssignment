@@ -7,11 +7,17 @@ namespace SeleniumFormRegistration;
 /// <summary>
 /// Assignment 2: fill and submit a registration form with plain Selenium (no test framework).
 /// Topics: locators (Id, XPath, CSS), text boxes, radio buttons, check boxes, drop-downs
-/// (SelectElement), file upload, explicit waits and JavaScript execution.
+/// (SelectElement), an autocomplete field, file upload, explicit waits and JavaScript execution.
+///
+/// Site change: the 2023 version used demo.automationtesting.in/Register.html. That page no
+/// longer has the form (the "basicBootstrapForm" element is gone), so the program now uses the
+/// DEMOQA practice form, which covers the same topics and is kept up for automation practice.
 /// </summary>
 internal static class Program
 {
-    private static void Main()
+    private const string FormUrl = "https://demoqa.com/automation-practice-form";
+
+    private static int Main()
     {
         // Selenium Manager (built into Selenium 4.6+) finds or downloads the right ChromeDriver.
         // Set HEADLESS=true to run without a visible window (used in CI).
@@ -20,68 +26,89 @@ internal static class Program
         if (headless)
         {
             options.AddArgument("--headless=new");
-            options.AddArgument("--window-size=1920,1080");
         }
+        options.AddArgument("--window-size=1920,1080");
         IWebDriver driver = new ChromeDriver(options);
 
         // try/finally: the browser is closed even when a step throws.
         try
         {
             var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
+            var js = (IJavaScriptExecutor)driver;
 
-            if (!headless)
-            {
-                driver.Manage().Window.Maximize();
-            }
-            driver.Navigate().GoToUrl("https://demo.automationtesting.in/Register.html");
+            driver.Navigate().GoToUrl(FormUrl);
 
-            driver.FindElement(By.Id("basicBootstrapForm")).Click();
+            // Text boxes: Id, CSS and XPath locators.
+            driver.FindElement(By.Id("firstName")).SendKeys("Logesh");
+            driver.FindElement(By.CssSelector("input#lastName")).SendKeys("V");
+            driver.FindElement(By.XPath("//input[@id='userEmail']")).SendKeys("learner@example.com");
+            driver.FindElement(By.Id("userNumber")).SendKeys("9000000000");
 
-            driver.FindElement(By.XPath("//input[contains(@placeholder,'First Name')]")).SendKeys("Logesh");
-            driver.FindElement(By.XPath("//input[contains(@ng-model,'LastName')]")).SendKeys("V");
-            driver.FindElement(By.CssSelector("textarea[ng-model='Adress']")).SendKeys("Chennai");
-            driver.FindElement(By.XPath("//input[contains(@type,'email')]")).SendKeys("learner@example.com");
-            driver.FindElement(By.CssSelector("input[ng-model='Phone']")).SendKeys("1234567890");
-            driver.FindElement(By.CssSelector("input[value='Male']")).Click();
-            driver.FindElement(By.CssSelector("input[value='Cricket']")).Click();
-            driver.FindElement(By.CssSelector("input[value='Movies']")).Click();
+            // Radio button and check boxes: the real <input> is hidden behind a styled label,
+            // so click the label (what a user clicks).
+            ClickWithScroll(driver, By.CssSelector("label[for='gender-radio-1']"));
+            ClickWithScroll(driver, By.CssSelector("label[for='hobbies-checkbox-1']"));
+            ClickWithScroll(driver, By.CssSelector("label[for='hobbies-checkbox-3']"));
+
+            // Drop-downs with SelectElement: the date picker uses native <select> elements.
+            ClickWithScroll(driver, By.Id("dateOfBirthInput"));
+            new SelectElement(wait.Until(d => d.FindElement(By.CssSelector(".react-datepicker__year-select")))).SelectByValue("1995");
+            new SelectElement(driver.FindElement(By.CssSelector(".react-datepicker__month-select"))).SelectByText("June");
+            driver.FindElement(By.CssSelector(".react-datepicker__day--030:not(.react-datepicker__day--outside-month)")).Click();
+
+            // Autocomplete: type, then press Enter to pick the suggestion.
+            IWebElement subjects = driver.FindElement(By.Id("subjectsInput"));
+            subjects.SendKeys("Computer Science");
+            wait.Until(d => d.FindElements(By.CssSelector(".subjects-auto-complete__option")).Count > 0);
+            subjects.SendKeys(Keys.Enter);
 
             // File upload: send the file's full path to the <input type="file"> element.
-            // Why changed: the old code used an absolute E:\ path from one laptop. The sample
-            // file is now copied next to the program, so the path works on any machine.
+            // The sample file is copied next to the program, so the path works on any machine.
             // (Resources/file_upload.au3 shows the legacy AutoIt approach for native dialogs.)
             string uploadFile = Path.Combine(AppContext.BaseDirectory, "Resources", "sample-upload.jpg");
-            IWebElement uploadInput = wait.Until(d => d.FindElement(By.Id("imagesrc")));
-            uploadInput.SendKeys(uploadFile);
+            driver.FindElement(By.Id("uploadPicture")).SendKeys(uploadFile);
 
-            // Drop-downs with SelectElement.
-            var countrySelect = new SelectElement(driver.FindElement(By.Id("countries")));
-            Console.WriteLine($"Country options available: {countrySelect.Options.Count}");
+            driver.FindElement(By.Id("currentAddress")).SendKeys("Chennai");
 
-            new SelectElement(driver.FindElement(By.Id("yearbox"))).SelectByValue("1995");
-            new SelectElement(driver.FindElement(By.XPath("//select[@placeholder='Month']"))).SelectByText("June");
-            new SelectElement(driver.FindElement(By.Id("daybox"))).SelectByValue("30");
+            // React drop-downs are not <select> elements: type into them and press Enter.
+            IWebElement state = driver.FindElement(By.Id("react-select-3-input"));
+            state.SendKeys("NCR");
+            state.SendKeys(Keys.Enter);
+            IWebElement city = driver.FindElement(By.Id("react-select-4-input"));
+            city.SendKeys("Delhi");
+            city.SendKeys(Keys.Enter);
 
-            // Demo-only password for a public practice form.
-            driver.FindElement(By.CssSelector("input#firstpassword")).SendKeys("P@ssw0rd");
-            driver.FindElement(By.CssSelector("input#secondpassword")).SendKeys("P@ssw0rd");
+            // JavaScript execution: highlight the button before clicking (useful in demos and videos).
+            IWebElement submitButton = driver.FindElement(By.Id("submit"));
+            js.ExecuteScript("arguments[0].style.border='2px solid red'; arguments[0].scrollIntoView({block: 'center'});", submitButton);
+            js.ExecuteScript("arguments[0].click();", submitButton); // ads can cover the button
 
             // Explicit wait with a lambda (replaces the unmaintained SeleniumExtras ExpectedConditions).
-            IWebElement submitButton = wait.Until(d =>
+            IWebElement title = wait.Until(d =>
             {
-                IWebElement element = d.FindElement(By.Name("signup"));
+                IWebElement element = d.FindElement(By.Id("example-modal-sizes-title-lg"));
                 return element.Displayed ? element : null;
             })!;
 
-            // JavaScript execution: highlight the element before clicking (useful in demos and videos).
-            ((IJavaScriptExecutor)driver).ExecuteScript("arguments[0].style.border='2px solid red'", submitButton);
-            submitButton.Click();
+            if (!title.Text.Contains("Thanks for submitting the form", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.Error.WriteLine($"Unexpected confirmation: {title.Text}");
+                return 1;
+            }
 
-            Console.WriteLine("Registration form submitted.");
+            Console.WriteLine($"Registration form submitted: {title.Text}");
+            return 0;
         }
         finally
         {
             driver.Quit();
         }
+    }
+
+    private static void ClickWithScroll(IWebDriver driver, By locator)
+    {
+        IWebElement element = driver.FindElement(locator);
+        ((IJavaScriptExecutor)driver).ExecuteScript("arguments[0].scrollIntoView({block: 'center'});", element);
+        element.Click();
     }
 }
