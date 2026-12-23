@@ -1,3 +1,5 @@
+using System.Globalization;
+
 // Base class Car
 public class Car
 {
@@ -78,6 +80,13 @@ public class Program
 {
     static void Main(string[] args)
     {
+        // Currency formatting ({value:C}) follows the current culture. Fixing it to en-IN
+        // gives the same rupee output on every machine (a Linux CI runner would otherwise
+        // print the generic currency sign). UTF-8 lets the Windows console show the symbol.
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
+        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("en-IN");
+        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-IN");
+
         // Single Family Test
         Console.WriteLine("Single Family Test:");
         List<SingleFamily> singleFamilyList = new List<SingleFamily>();

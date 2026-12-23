@@ -14,11 +14,20 @@ public class CheckoutPage
         utility = new Utility(driver);
     }
 
+    /// <summary>
+    /// Chooses "New Address" when the customer already has saved addresses.
+    /// A brand-new customer has none, and the site shows the address form straight away,
+    /// so the drop-down is only used when it exists.
+    /// </summary>
     public void NewAddress(string newAddress)
     {
-        IWebElement addressDropdown = driver.FindElement(By.Id("billing-address-select"));
-        SelectElement newAddressSelect = new SelectElement(addressDropdown);
-        newAddressSelect.SelectByText(newAddress);
+        IReadOnlyCollection<IWebElement> dropdowns = driver.FindElements(By.Id("billing-address-select"));
+        if (dropdowns.Count == 0)
+        {
+            return;
+        }
+
+        new SelectElement(dropdowns.First()).SelectByText(newAddress);
     }
 
     public void EnterShippingDetails(string firstName, string lastName, string emailAddress, string country, string city, string address, string postalCode, string phoneNumber)
