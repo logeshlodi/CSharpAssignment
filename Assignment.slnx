@@ -1,0 +1,7 @@
+<Solution>
+  <!-- Projects are numbered in learning order. -->
+  <Project Path="CarOnRent/1.CarOnRent.csproj" />
+  <Project Path="SeleniumFormRegistration/2.SeleniumFormRegistration.csproj" />
+  <Project Path="SeleniumActionsClass/3.SeleniumActionsClass.csproj" />
+  <Project Path="eCommerceTDD_Approach/4.eCommerceTDD_Approach.csproj" />
+</Solution>

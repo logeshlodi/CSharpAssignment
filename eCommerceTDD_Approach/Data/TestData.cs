@@ -1,34 +1,12 @@
-﻿namespace eCommerceTDD_Approach
+namespace eCommerceTDD_Approach;
+
+/// <summary>
+/// Test data for the checkout journey.
+/// Why a record: the old class had read-only properties plus Get...() methods that
+/// returned the same values. A positional record gives the properties and equality in one line.
+/// ToString is overridden so the password never ends up in a log or report.
+/// </summary>
+public sealed record TestData(string Username, string Password, string SearchItem)
 {
-    public class TestData
-    {
-        // Properties to store test data
-        public string Username { get; }
-        public string Password { get; }
-        public string SearchItem { get; }
-
-        // Constructor to initialize test data
-        public TestData(string username, string password, string searchItem)
-        {
-            Username = username;
-            Password = password;
-            SearchItem = searchItem;
-        }
-
-        // Method to get the values
-        public string GetUsername()
-        {
-            return Username;
-        }
-
-        public string GetPassword()
-        {
-            return Password;
-        }
-
-        public string GetSearchItem()
-        {
-            return SearchItem;
-        }
-    }
+    public override string ToString() => $"TestData {{ Username = {Username}, SearchItem = {SearchItem} }}";
 }
