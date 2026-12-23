@@ -1,0 +1,47 @@
+# Build every project on Linux and Windows for each push and pull request.
+# Browser examples are not run here yet; that is added in the next phase.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up .NET (version from global.json)
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore Assignment.slnx
+
+      - name: Build (warnings fail the build)
+        run: dotnet build Assignment.slnx --configuration Release --no-restore -warnaserror
+
+      - name: Run assignment 1 (CarOnRent console app)
+        run: dotnet run --project CarOnRent/1.CarOnRent.csproj --configuration Release --no-build
+
+      - name: List discovered tests
+        run: dotnet test Assignment.slnx --configuration Release --no-build --list-tests

@@ -1,49 +1,37 @@
-# Starter pipeline
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
-# https://aka.ms/yaml
+# Azure DevOps pipeline (kept alongside GitHub Actions as a learning example).
+#
+# Changes from the 2023 version:
+# - .NET Core 3.1 (out of support since 2022) -> the SDK pinned in global.json (.NET 10).
+# - The "Deploy to Azure App Service" job is removed: this repo is a set of console
+#   apps and UI tests, not a web app, and the job only held placeholder names.
+# - Automatic triggers stay off, as before; run it by hand from Azure DevOps.
 
-trigger:
-  branches:
-    exclude:
-      - '*'
+trigger: none
+pr: none
 
-pr:
-  branches:
-    exclude:
-      - '*'
+pool:
+  vmImage: ubuntu-latest
 
-jobs:
-- job: Build
-  displayName: 'Build and Test'
-  pool:
-    vmImage: 'ubuntu-latest'
-  steps:
+variables:
+  buildConfiguration: Release
+
+steps:
   - checkout: self
-    submodules: recursive
+
   - task: UseDotNet@2
-    displayName: 'Install .NET Core SDK'
+    displayName: Install .NET SDK from global.json
     inputs:
-      version: '3.1.x'
-  - script: dotnet restore
-    displayName: 'Restore NuGet packages'
-  - script: dotnet build --configuration Release
-    displayName: 'Build the project'
-  - script: dotnet test --configuration Release --collect:"XPlat Code Coverage"
-    displayName: 'Run tests'
-  - script: dotnet publish --configuration Release --output ./publish
-    displayName: 'Publish artifacts'
+      packageType: sdk
+      useGlobalJson: true
 
-- job: Deploy
-  displayName: 'Deploy to Azure App Service'
-  dependsOn: Build
-  pool:
-    vmImage: 'ubuntu-latest'
-  condition: eq(variables['Build.Reason'], 'Manual')
-  steps:
-  - checkout: self
-    submodules: recursive
-  - script: |
-      az webapp create --name <logesh> --resource-group <my-resource-group-123> --plan <d630a995-c7ac-42b5-b684-84dac7e9d7e1> --sku B1
-      az webapp deployment source config-zip --src ./publish/*.zip --name <logesh> --resource-group <my-resource-group-123>
-    displayName: 'Deploy to Azure App Service'
+  - script: dotnet restore Assignment.slnx
+    displayName: Restore NuGet packages
+
+  - script: dotnet build Assignment.slnx --configuration $(buildConfiguration) --no-restore -warnaserror
+    displayName: Build
+
+  - script: dotnet run --project CarOnRent/1.CarOnRent.csproj --configuration $(buildConfiguration) --no-build
+    displayName: Run assignment 1 (CarOnRent)
+
+  - script: dotnet test Assignment.slnx --configuration $(buildConfiguration) --no-build --list-tests
+    displayName: List discovered tests

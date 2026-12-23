@@ -1,0 +1,18 @@
+# Keeps NuGet packages (Directory.Packages.props) and GitHub Actions up to date.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      selenium:
+        patterns: ["Selenium.*"]
+      test-frameworks:
+        patterns: ["MSTest*", "NUnit*", "Microsoft.NET.Test.Sdk", "coverlet.*"]
+      microsoft-extensions:
+        patterns: ["Microsoft.Extensions.*", "System.*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
