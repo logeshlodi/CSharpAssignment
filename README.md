@@ -3,6 +3,7 @@
 [![CI](https://github.com/logeshlodi/CSharpAssignment/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/CSharpAssignment/actions/workflows/ci.yml)
 ![.NET 10](https://img.shields.io/badge/.NET-10%20LTS-512BD4)
 ![Selenium 4](https://img.shields.io/badge/Selenium-4.55-43B02A)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow)
 
 Four assignments, from plain C# to a small Page Object Model framework, written while learning
 Selenium with C# (Udemy course, 2023) and modernized in December 2026 to .NET 10 and current
@@ -174,3 +175,6 @@ See the "Future improvements" section of the [validation report](docs/VALIDATION
 
 ## Contributing and security
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## License
+[MIT](LICENSE) © 2026 Logesh

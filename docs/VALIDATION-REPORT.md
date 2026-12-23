@@ -109,6 +109,6 @@ Microsoft.CodeAnalysis.Analyzers · System.Configuration.ConfigurationManager.
 - **Low**: index-based XPaths in `CheckoutPage`; `.slnx` needs a recent IDE.
 
 ## Future improvements
-- **High priority**: add Firefox and Edge to the CI browser job; move `CheckoutPage` locators into `By` fields with stable selectors; add a licence.
+- **High priority**: add Firefox and Edge to the CI browser job; move `CheckoutPage` locators into `By` fields with stable selectors.
 - **Medium priority**: Selenium Grid in Docker (`docker compose` with `selenium/standalone-chrome`) and a `RemoteWebDriver` option in the factory; tag smoke vs regression tests; parallel execution; alerts, windows, Shadow DOM and relative-locator examples.
 - **Nice to have**: Playwright for .NET version of assignment 4 for comparison; Reqnroll BDD feature for the checkout; coverage report in CI; a shared `Common` project for browser options once the learning order no longer needs standalone projects.

@@ -16,6 +16,7 @@
 
 ### Phase 3: documentation
 - README, learning roadmap, interview preparation, enterprise notes, migration notes, validation report.
+- MIT licence.
 - Community files: contributing, security policy, code owners, issue and pull request templates, `.editorconfig`, VS Code recommendations.
 
 ## 2023-04 - Original assignments
