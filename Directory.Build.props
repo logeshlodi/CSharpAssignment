@@ -1,0 +1,18 @@
+<Project>
+  <!--
+    Shared settings for every project in the solution.
+    Why: one place to change the target framework and compiler options,
+    instead of repeating them in four .csproj files.
+  -->
+  <PropertyGroup>
+    <!-- .NET 10 is the current Long Term Support release (supported until November 2028). -->
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Fail the build on vulnerable NuGet packages, not only warn. -->
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsAsErrors>
+  </PropertyGroup>
+</Project>

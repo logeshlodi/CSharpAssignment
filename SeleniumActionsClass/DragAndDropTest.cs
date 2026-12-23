@@ -1,15 +1,14 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Interactions;
-using System;
 
 namespace SeleniumActionsClass
 {
     [TestClass]
     public class DragAndDropTest
     {
-        private IWebDriver driver;
+        private IWebDriver driver = null!;
 
         [TestInitialize]
         public void TestInitialize()

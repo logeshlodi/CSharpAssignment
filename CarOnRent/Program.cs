@@ -1,6 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-
 // Base class Car
 public class Car
 {
@@ -131,11 +128,11 @@ public class Program
         carOnRentList.AddRange(singleFamilyList);
         carOnRentList.AddRange(multiUnitList);
 
-        // Loop through each object and print addresses and projected rental amount
+        // Loop through each object and print the car name and projected rental amount
         Console.WriteLine("\nCombined Test:");
         foreach (var carOnRent in carOnRentList)
         {
-            Console.WriteLine($"Address: {carOnRent.Name}, Projected Rental Amount: {carOnRent.ProjectedRentalAmt():C}");
+            Console.WriteLine($"Car: {carOnRent.Name}, Projected Rental Amount: {carOnRent.ProjectedRentalAmt():C}");
         }
     }
 }

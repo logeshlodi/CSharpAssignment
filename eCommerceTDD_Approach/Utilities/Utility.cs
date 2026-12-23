@@ -1,24 +1,31 @@
-﻿using OpenQA.Selenium;
+using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
-using SeleniumExtras.WaitHelpers;
 
-namespace eCommerceTDD_Approach
+namespace eCommerceTDD_Approach;
+
+public class Utility
 {
-    public class Utility
+    private readonly IWebDriver driver;
+
+    public Utility(IWebDriver driver)
     {
-        private IWebDriver driver;
+        this.driver = driver;
+    }
 
-        public Utility(IWebDriver driver)
+    /// <summary>
+    /// Explicit wait for an element to be displayed.
+    /// Why changed: the SeleniumExtras.WaitHelpers package (ExpectedConditions) has not
+    /// been maintained since 2018. A lambda passed to WebDriverWait.Until does the same
+    /// job with no extra dependency, and is what the Selenium docs show today.
+    /// </summary>
+    public IWebElement WaitForElementToBeVisible(By by, int timeoutInSeconds)
+    {
+        var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(timeoutInSeconds));
+        wait.IgnoreExceptionTypes(typeof(NoSuchElementException), typeof(StaleElementReferenceException));
+        return wait.Until(d =>
         {
-            this.driver = driver;
-        }
-
-        public void WaitForElementToBeVisible(By by, int timeoutInSeconds)
-        {
-            var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(timeoutInSeconds));
-            wait.Until(ExpectedConditions.ElementIsVisible(by));
-        }
-
-        // Add other helper methods as needed
+            IWebElement element = d.FindElement(by);
+            return element.Displayed ? element : null;
+        })!;
     }
 }

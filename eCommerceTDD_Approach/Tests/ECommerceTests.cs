@@ -1,214 +1,216 @@
 ﻿using AventStack.ExtentReports;
 using AventStack.ExtentReports.MarkupUtils;
 using AventStack.ExtentReports.Reporter;
-using eCommerceTDD_Approach;
 using NLog;
 using NUnit.Framework;
+using NUnit.Framework.Interfaces;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Chrome;
-using System.Configuration;
 
-namespace eCommerceTDD_Approach
+namespace eCommerceTDD_Approach;
+
+/// <summary>
+/// End-to-end checkout on the Tricentis Demo Web Shop, written in TDD style
+/// (each step was first written as a failing "Red" assertion, then made to pass).
+///
+/// Main changes from the 2023 version (see docs for the full list):
+/// - Settings come from appsettings.json / environment variables (TestSettings), not
+///   hardcoded strings; the login is never stored in the code.
+/// - The browser comes from WebDriverFactory (Chrome, Firefox or Edge, optional headless).
+/// - Reports, screenshots and logs go to the test output folder instead of E:\.
+/// - ExtentReports 5: ExtentSparkReporter replaces the removed ExtentHtmlReporter.
+/// - The per-test result is written to the report in [TearDown] (it was in
+///   [OneTimeTearDown], which only sees the fixture result).
+/// </summary>
+[TestFixture]
+public class ECommerceTests
 {
-    [TestFixture]
-    public class ECommerceTests
+    private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+
+    private TestSettings settings = null!;
+    private ExtentReports extent = null!;
+
+    private IWebDriver? driver;
+    private ExtentTest? test;
+    private LoginPage loginPage = null!;
+    private SearchPage searchPage = null!;
+    private CartPage cartPage = null!;
+    private CheckoutPage checkoutPage = null!;
+    private BasePage basePage = null!;
+    private TestData testData = null!;
+
+    [OneTimeSetUp]
+    public void SetupReporting()
     {
-        private IWebDriver driver;
-        private LoginPage loginPage;
-        private SearchPage searchPage;
-        private CartPage cartPage;
-        private CheckoutPage checkoutPage;
-        private BasePage basePage;
-        private TestData testData;
+        settings = TestSettings.Load();
 
-        private ExtentReports _extent;
-        private ExtentTest _test;
+        string reportPath = Path.Combine(TestContext.CurrentContext.WorkDirectory, "Reports", "index.html");
+        Directory.CreateDirectory(Path.GetDirectoryName(reportPath)!);
 
-        private static Logger logger = LogManager.GetCurrentClassLogger();
+        var sparkReporter = new ExtentSparkReporter(reportPath);
+        sparkReporter.Config.DocumentTitle = "Demo Web Shop - Selenium C#";
+        sparkReporter.Config.ReportName = "Automation Report";
 
-        [OneTimeSetUp]
-        public void SetupReporting()
+        extent = new ExtentReports();
+        extent.AttachReporter(sparkReporter);
+        extent.AddSystemInfo("Browser", settings.Browser);
+        extent.AddSystemInfo("Headless", settings.Headless.ToString());
+        extent.AddSystemInfo(".NET", Environment.Version.ToString());
+
+        logger.Info("Report will be written to {ReportPath}", reportPath);
+    }
+
+    [SetUp]
+    public void SetUp()
+    {
+        test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
+        test.AssignCategory("Demo Web Store");
+        test.AssignAuthor("Logesh V");
+
+        if (!settings.HasCredentials)
         {
-            var htmlReporter = new ExtentHtmlReporter(@"E:/Udemy-Courses/Selenium C#/Assignment/eCommerceTDD_Approach/Reports/index.html");
-            _extent = new ExtentReports();
-            _extent.AttachReporter(htmlReporter);
+            // Credentials are a secret: they belong in an environment variable or in the
+            // git-ignored appsettings.local.json, never in source control.
+            Assert.Ignore("Set ECOM_Email and ECOM_Password (or appsettings.local.json) to a Demo Web Shop account to run this test.");
         }
 
-        [SetUp]
-        public void SetUp()
+        driver = WebDriverFactory.CreateWebDriver(settings.Browser, settings.Headless);
+
+        loginPage = new LoginPage(driver);
+        searchPage = new SearchPage(driver);
+        cartPage = new CartPage(driver);
+        checkoutPage = new CheckoutPage(driver);
+        basePage = new BasePage(driver);
+
+        testData = new TestData(settings.Email!, settings.Password!, settings.SearchItem);
+
+        driver.Navigate().GoToUrl(settings.BaseUrl);
+    }
+
+    [Test]
+    public void Test_AddToCartAndCheckout()
+    {
+        ExtentTest report = test!;
+        IWebDriver browser = driver!;
+
+        report.Log(Status.Info, $"Starting checkout for '{testData.SearchItem}'");
+
+        // Red: Verify the title of the website
+        Assert.That(browser.Title, Is.EqualTo("Demo Web Shop"));
+
+        // Red: Click on login button and enter valid credentials
+        loginPage.ClickLoginLink();
+        loginPage.EnterUsername(testData.Username);
+        loginPage.EnterPassword(testData.Password);
+        loginPage.ClickLoginSubmitButton();
+
+        // Red: Search for an item
+        searchPage.SearchItem(testData.SearchItem);
+        searchPage.ClickSearchButton();
+
+        // Red: Add the item to the cart
+        searchPage.ClickAddToCartButton();
+
+        // Red: Verify that item is added to the cart
+        Assert.That(searchPage.IsItemAddedToCart("The product has been added to your shopping cart"), Is.True);
+
+        // Red: Go to the cart page
+        searchPage.ClickCartButton();
+
+        // Red: Verify that item is present in the cart
+        Assert.That(cartPage.IsItemPresentInCart(testData.SearchItem), Is.True);
+
+        // Red: Click on Terms checkbox
+        cartPage.ClickTermsCheckbox();
+
+        // Red: Proceed to checkout
+        cartPage.ClickCheckoutButton();
+
+        checkoutPage.NewAddress("New Address");
+
+        // Red: Enter shipping details (neutral sample data, not a real person)
+        checkoutPage.EnterShippingDetails("Test", "User", testData.Username, "India", "Chennai", "Tidel Park", "600113", "9000000000");
+
+        // Red: Click continue button
+        checkoutPage.ClickBillingAddressContinueButton();
+        checkoutPage.ClickShippingAddressContinueButton();
+
+        // Red: Select shipping method
+        checkoutPage.SelectShippingMethod("Ground___Shipping.FixedRate");
+
+        // Red: Select payment method
+        checkoutPage.SelectPaymentMethod("Payments.CheckMoneyOrder");
+        checkoutPage.SelectPaymentInfoMethod();
+
+        // Red: Click place order button
+        checkoutPage.ClickPlaceOrderButton();
+
+        // Red: Get the order number and verify that the order is placed
+        string orderNumber = checkoutPage.GetOrderNumber();
+        Assert.That(orderNumber, Does.Contain("Order"));
+
+        checkoutPage.ClickReviewOrderInfoLink();
+        Assert.That(checkoutPage.ReviewOrderInfo(testData.SearchItem), Is.True);
+
+        // Green: all steps passed.
+        // Refactor: update the test data, steps and assertions as the site changes.
+        report.Log(Status.Pass, $"Order placed: {orderNumber}");
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        TestContext.ResultAdapter result = TestContext.CurrentContext.Result;
+
+        try
         {
-            // Initialize WebDriver and open the browser
-            driver = new ChromeDriver();
-            driver.Manage().Window.Maximize();
-
-            // Initialize page objects
-            loginPage = new LoginPage(driver);
-            searchPage = new SearchPage(driver);
-            cartPage = new CartPage(driver);
-            checkoutPage = new CheckoutPage(driver);
-            basePage = new BasePage(driver);
-
-            // Navigate to the demo e-commerce site
-            driver.Navigate().GoToUrl("https://demowebshop.tricentis.com/");
-
-            // Create an object of TestData class
-            testData = new TestData("logesh0793.v@gmail.com", "Test@123", "14.1-inch Laptop");
-
-        }
-        public void SetupTest()
-        {
-            _test = _extent.CreateTest(TestContext.CurrentContext.Test.Name);
-        }
-
-        [Test]
-        public void Test_AddToCartAndCheckout()
-        {
-
-            try
+            if (test is not null)
             {
-                _test = _extent.CreateTest("Selenium C# Assignment");
-                _test.Log(Status.Info, "Starting test MyFirstTest");
-
-                // Red: Verify the title of the website
-                Assert.AreEqual("Demo Web Shop", (driver.Title));
-
-                // Red: Click on login button and enter valid credentials
-                loginPage.ClickLoginLink();
-                loginPage.EnterUsername(testData.Username);
-                loginPage.EnterPassword(testData.Password);
-                loginPage.ClickLoginSubmitButton();
-
-                // Red: Verify that login is successful
-                //Assert.IsTrue(loginPage.IsLoginSuccessMessageDisplayed());
-
-                // Red: Search for an item
-                searchPage.SearchItem(testData.SearchItem);
-                searchPage.ClickSearchButton();
-
-                // Red: Add the item to the cart
-                searchPage.ClickAddToCartButton();
-
-                // Red: Verify that item is added to the cart
-                Assert.IsTrue(searchPage.IsItemAddedToCart("The product has been added to your shopping cart"));
-
-                // Red: Go to the cart page
-                searchPage.ClickCartButton();
-
-                // Red: Verify that item is present in the cart
-                Assert.IsTrue(cartPage.IsItemPresentInCart("14.1-inch Laptop"));
-
-                // Red: Click on Terms checkbox
-                cartPage.ClickTermsCheckbox();
-
-                // Red: Proceed to checkout
-                cartPage.ClickCheckoutButton();
-
-                checkoutPage.NewAddress("New Address");
-
-                // Red: Enter shipping details
-                checkoutPage.EnterShippingDetails("Logesh", "V", "logesh0793.v@gmail.com", "India", "Chennai", "Tidal Park", "10001", "1234567890");
-
-                // Red: Click continue button
-                checkoutPage.ClickBillingAddressContinueButton();
-
-                checkoutPage.ClickShippingAddressContinueButton();
-
-                // Red: Select shipping method
-                checkoutPage.SelectShippingMethod("Ground___Shipping.FixedRate");
-
-                // Red: Select payment method
-                checkoutPage.SelectPaymentMethod("Payments.CheckMoneyOrder");
-
-                checkoutPage.SelectPaymentInfoMethod();
-
-                // Red: Click place order button
-                checkoutPage.ClickPlaceOrderButton();
-
-                // Red: Get the order number
-                string orderNumber = checkoutPage.GetOrderNumber();
-
-                // Red: Verify that order is placed successfully
-                Assert.IsTrue(orderNumber.Contains("Order"));
-
-                checkoutPage.ClickReviewOrderInfoLink();
-
-                checkoutPage.ReviewOrderInfo("14.1-inch Laptop");
-
-                _test.Log(Status.Pass, "Test MyFirstTest ended");
-
-                // Green: All test steps passed
-
-                // Refactor: Update the test data, test steps, and assertions as needed
-
-            }
-            catch (Exception ex)
-            {
-                // Capture screenshot
-                string screenshotName = $"{TestContext.CurrentContext.Test.Name}_Failure";
-                basePage.TakeScreenshot(screenshotName);
-
-                // Load NLog configuration from nlog.config file
-                LogManager.LoadConfiguration("nlog.config");
-
-                // Log the exception
-                logger.Error($"Test failed: {ex.Message}");
-
-                _test.Fail(ex.Message, MediaEntityBuilder.CreateScreenCaptureFromPath(GetLastScreenshot()).Build());
-                //_test.AddScreenCaptureFromPath(@"C:\Screenshots\MyScreenshot.png");
-                _test.AssignCategory("Demo Web Store");
-                _test.AssignAuthor("Logesh V");
-                _test.Log(Status.Fail, MarkupHelper.CreateLabel("Test Case Failed", ExtentColor.Red));
-
-                // Rethrow the exception to mark the test as failed
-                throw;
+                switch (result.Outcome.Status)
+                {
+                    case TestStatus.Failed:
+                        LogFailure(result);
+                        break;
+                    case TestStatus.Skipped:
+                        test.Log(Status.Skip, result.Message ?? "Skipped");
+                        break;
+                    case TestStatus.Inconclusive:
+                        test.Log(Status.Warning, "Test ended inconclusive");
+                        break;
+                    default:
+                        test.Log(Status.Pass, "Test passed");
+                        break;
+                }
             }
         }
-
-        private string GetLastScreenshot()
+        finally
         {
-            var directory = new DirectoryInfo(@"E:\Udemy-Courses\Selenium C#\Assignment\eCommerceTDD_Approach\Screenshots");
-            var lastFile = directory.GetFiles("*.png").OrderByDescending(f => f.LastWriteTime).FirstOrDefault();
-            return lastFile?.FullName ?? string.Empty;
+            // Quit() closes every window and ends the driver process; Dispose() releases the
+            // .NET object (it is safe after Quit). The old code called Close(), which only
+            // closes the current window and can leave the driver process running.
+            driver?.Quit();
+            driver?.Dispose();
+            driver = null;
         }
-
-        [TearDown]
-        public void TearDown()
-        {
-            // Close the browser and dispose the driver
-            driver.Close();
-            driver.Dispose();
-        }
+    }
 
     [OneTimeTearDown]
-    public void AfterTest()
+    public void FlushReport()
+    {
+        extent.Flush();
+    }
+
+    private void LogFailure(TestContext.ResultAdapter result)
+    {
+        logger.Error("Test failed: {Message}", result.Message);
+
+        if (driver is null)
         {
-            var status = TestContext.CurrentContext.Result.Outcome.Status;
-            var stacktrace = TestContext.CurrentContext.Result.StackTrace;
-            var errorMessage = TestContext.CurrentContext.Result.Message;
-
-            Status logstatus;
-
-            switch (status)
-            {
-                case NUnit.Framework.Interfaces.TestStatus.Failed:
-                    logstatus = Status.Fail;
-                    _test.Log(logstatus, "Test ended with " + logstatus + " – " + errorMessage);
-                    break;
-                case NUnit.Framework.Interfaces.TestStatus.Inconclusive:
-                    logstatus = Status.Warning;
-                    _test.Log(logstatus, "Test ended with " + logstatus);
-                    break;
-                case NUnit.Framework.Interfaces.TestStatus.Skipped:
-                    logstatus = Status.Skip;
-                    _test.Log(logstatus, "Test ended with " + logstatus);
-                    break;
-                default:
-                    logstatus = Status.Pass;
-                    _test.Log(logstatus, "Test ended with " + logstatus);
-                    break;
-            }
-
-            _extent.Flush();
+            test!.Fail(result.Message);
+            return;
         }
+
+        string screenshotPath = basePage.TakeScreenshot($"{TestContext.CurrentContext.Test.Name}_Failure");
+        test!.Fail(result.Message, MediaEntityBuilder.CreateScreenCaptureFromPath(screenshotPath).Build());
+        test.Log(Status.Fail, MarkupHelper.CreateLabel("Test Case Failed", ExtentColor.Red));
     }
 }

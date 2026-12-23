@@ -1,34 +1,28 @@
-﻿using NLog;
+using NLog;
 using NLog.Config;
 using NLog.Targets;
 
-namespace eCommerceTDD_Approach
+namespace eCommerceTDD_Approach;
+
+/// <summary>
+/// Shows how to configure NLog in code instead of nlog.config.
+/// The tests use nlog.config (NLog loads it automatically from the output folder);
+/// this class is kept as a learning example of the code-first alternative.
+/// </summary>
+public static class NLogConfig
 {
-    public class NLogConfig
+    public static void ConfigureNLog()
     {
-        public static void ConfigureNLog()
+        var config = new LoggingConfiguration();
+
+        var fileTarget = new FileTarget("file")
         {
-            // Create and configure NLog configuration object
-            LoggingConfiguration config = new LoggingConfiguration();
+            // ${basedir} is the test output folder, so this works on any machine.
+            FileName = "${basedir}/Logs/log.txt",
+            Layout = "${longdate} ${level} ${message} ${exception:format=ToString}",
+        };
 
-            // Create and configure log targets
-            FileTarget fileTarget = new FileTarget()
-            {
-                FileName = "E:/Udemy-Courses/Selenium C#/Assignment/eCommerceTDD_Approach/Logs/log.txt", // Specify the log file name and path
-                Layout = "${longdate} ${level} ${message} ${exception:format=ToString}" // Specify the log output format
-            };
-
-            // Add log targets to the configuration
-            config.AddTarget("file", fileTarget);
-
-            // Create and configure logging rules
-            LoggingRule rule = new LoggingRule("*", LogLevel.Debug, fileTarget); // Specify log level and log target for the rule
-
-            // Add logging rules to the configuration
-            config.LoggingRules.Add(rule);
-
-            // Activate the NLog configuration
-            LogManager.Configuration = config;
-        }
+        config.AddRule(LogLevel.Debug, LogLevel.Fatal, fileTarget);
+        LogManager.Configuration = config;
     }
 }
