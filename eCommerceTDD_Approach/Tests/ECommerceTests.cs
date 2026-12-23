@@ -14,7 +14,8 @@ namespace eCommerceTDD_Approach;
 ///
 /// Main changes from the 2023 version (see docs for the full list):
 /// - Settings come from appsettings.json / environment variables (TestSettings), not
-///   hardcoded strings; the login is never stored in the code.
+///   hardcoded strings; the login is never stored in the code. Without ECOM_Email and
+///   ECOM_Password the test registers its own throwaway customer.
 /// - The browser comes from WebDriverFactory (Chrome, Firefox or Edge, optional headless).
 /// - Reports, screenshots and logs go to the test output folder instead of E:\.
 /// - ExtentReports 5: ExtentSparkReporter replaces the removed ExtentHtmlReporter.
@@ -36,7 +37,9 @@ public class ECommerceTests
     private CartPage cartPage = null!;
     private CheckoutPage checkoutPage = null!;
     private BasePage basePage = null!;
+    private RegisterPage registerPage = null!;
     private TestData testData = null!;
+    private bool useExistingAccount;
 
     [OneTimeSetUp]
     public void SetupReporting()
@@ -66,13 +69,6 @@ public class ECommerceTests
         test.AssignCategory("Demo Web Store");
         test.AssignAuthor("Logesh V");
 
-        if (!settings.HasCredentials)
-        {
-            // Credentials are a secret: they belong in an environment variable or in the
-            // git-ignored appsettings.local.json, never in source control.
-            Assert.Ignore("Set ECOM_Email and ECOM_Password (or appsettings.local.json) to a Demo Web Shop account to run this test.");
-        }
-
         driver = WebDriverFactory.CreateWebDriver(settings.Browser, settings.Headless);
 
         loginPage = new LoginPage(driver);
@@ -80,8 +76,15 @@ public class ECommerceTests
         cartPage = new CartPage(driver);
         checkoutPage = new CheckoutPage(driver);
         basePage = new BasePage(driver);
+        registerPage = new RegisterPage(driver);
 
-        testData = new TestData(settings.Email!, settings.Password!, settings.SearchItem);
+        // Use your own account when ECOM_Email and ECOM_Password are set; otherwise the test
+        // registers a throwaway account. The password is never written to the code or the repo.
+        useExistingAccount = settings.HasCredentials;
+        (string email, string password) = useExistingAccount
+            ? (settings.Email!, settings.Password!)
+            : RegisterPage.NewThrowawayAccount();
+        testData = new TestData(email, password, settings.SearchItem);
 
         driver.Navigate().GoToUrl(settings.BaseUrl);
     }
@@ -97,11 +100,24 @@ public class ECommerceTests
         // Red: Verify the title of the website
         Assert.That(browser.Title, Is.EqualTo("Demo Web Shop"));
 
-        // Red: Click on login button and enter valid credentials
-        loginPage.ClickLoginLink();
-        loginPage.EnterUsername(testData.Username);
-        loginPage.EnterPassword(testData.Password);
-        loginPage.ClickLoginSubmitButton();
+        if (useExistingAccount)
+        {
+            // Red: Click on login button and enter valid credentials
+            loginPage.ClickLoginLink();
+            loginPage.EnterUsername(testData.Username);
+            loginPage.EnterPassword(testData.Password);
+            loginPage.ClickLoginSubmitButton();
+        }
+        else
+        {
+            // Red: Register a new customer (the site signs the new customer in)
+            string registration = registerPage.RegisterNewCustomer(testData.Username, testData.Password);
+            Assert.That(registration, Does.Contain("Your registration completed"));
+            report.Log(Status.Info, $"Registered throwaway customer {testData.Username}");
+        }
+
+        // Red: Verify that the customer is signed in
+        Assert.That(loginPage.IsLoggedInAs(testData.Username), Is.True);
 
         // Red: Search for an item
         searchPage.SearchItem(testData.SearchItem);

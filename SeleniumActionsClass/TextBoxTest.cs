@@ -1,69 +1,60 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Interactions;
+using OpenQA.Selenium.Support.UI;
+using SeleniumActionsClass.Support;
 
+namespace SeleniumActionsClass;
 
-namespace SeleniumActionsClass
+/// <summary>
+/// Actions class: keyboard chords (select all, copy, paste) between two text areas.
+/// Changes: asserts the submitted output; uses Cmd on macOS and Ctrl elsewhere;
+/// scrolls the Submit button into view because ads on the page can cover it.
+/// </summary>
+[TestClass]
+public class TextBoxTest
 {
-    [TestClass]
-    public class TextBoxTest
+    private IWebDriver driver = null!;
+
+    [TestInitialize]
+    public void TestInitialize()
     {
-        private IWebDriver driver = null!;
+        driver = BrowserFactory.Create();
+        driver.Navigate().GoToUrl("https://demoqa.com/text-box");
+    }
 
-        [TestInitialize]
-        public void TestInitialize()
-        {
-            // Initialize Chrome driver
-            driver = new ChromeDriver();
-            driver.Navigate().GoToUrl("https://demoqa.com/text-box");
+    [TestMethod]
+    public void TestTextBox()
+    {
+        IWebElement usernameField = driver.FindElement(By.Id("userName"));
+        IWebElement currentAddressField = driver.FindElement(By.Id("currentAddress"));
+        IWebElement permanentAddressField = driver.FindElement(By.Id("permanentAddress"));
 
-            // Maximize the browser window
-            driver.Manage().Window.Maximize();
+        usernameField.SendKeys("Logesh");
+        currentAddressField.SendKeys("Chennai");
 
-            // Close dynamic ads by clicking on close button, if exists
-            try
-            {
-                IWebElement closeButton = driver.FindElement(By.CssSelector(".dismiss-button"));
-                closeButton.Click();
-            }
-            catch (NoSuchElementException)
-            {
-                // Dynamic ads not found, continue with test
-            }
-        }
+        // Copy the current address and paste it into the permanent address with key chords.
+        string modifier = OperatingSystem.IsMacOS() ? Keys.Command : Keys.Control;
+        new Actions(driver)
+            .Click(currentAddressField)
+            .KeyDown(modifier).SendKeys("a").KeyUp(modifier)
+            .KeyDown(modifier).SendKeys("c").KeyUp(modifier)
+            .Click(permanentAddressField)
+            .KeyDown(modifier).SendKeys("v").KeyUp(modifier)
+            .Perform();
 
-        [TestMethod]
-        public void TestTextBox()
-        {
-            // Find username, current address, and permanent address input fields
-            IWebElement usernameField = driver.FindElement(By.Id("userName"));
-            IWebElement currentAddressField = driver.FindElement(By.Id("currentAddress"));
-            IWebElement permanentAddressField = driver.FindElement(By.Id("permanentAddress"));
+        IWebElement submitButton = driver.FindElement(By.Id("submit"));
+        ((IJavaScriptExecutor)driver).ExecuteScript("arguments[0].scrollIntoView({block: 'center'});", submitButton);
+        submitButton.Click();
 
-            // Enter username and current address
-            usernameField.SendKeys("Logesh");
-            currentAddressField.SendKeys("Chennai");
+        var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(5));
+        IWebElement output = wait.Until(d => d.FindElement(By.CssSelector("#output #permanentAddress")));
+        StringAssert.Contains(output.Text, "Chennai");
+    }
 
-            // Perform copy and paste action with keyboard events
-            Actions actions = new Actions(driver);
-            actions.KeyDown(Keys.Control).SendKeys("a").KeyUp(Keys.Control)
-                .KeyDown(Keys.Control).SendKeys("c").KeyUp(Keys.Control)
-                .MoveToElement(permanentAddressField).Click()
-                .KeyDown(Keys.Control).SendKeys("v").KeyUp(Keys.Control)
-                .Build().Perform();          
-
-            // Click on submit button
-            IWebElement submitButton = driver.FindElement(By.Id("submit"));
-            submitButton.Click();
-
-        }
-
-        [TestCleanup]
-        public void TestCleanup()
-        {
-            // Close the browser
-            driver.Quit();
-        }
+    [TestCleanup]
+    public void TestCleanup()
+    {
+        driver.Quit();
     }
 }

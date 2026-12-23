@@ -1,46 +1,43 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Interactions;
+using SeleniumActionsClass.Support;
 
-namespace SeleniumActionsClass
+namespace SeleniumActionsClass;
+
+/// <summary>
+/// Actions class: drag and drop inside an iframe (jQuery UI demo).
+/// Change: the test now asserts the result. Before, it passed even if nothing moved.
+/// </summary>
+[TestClass]
+public class DragAndDropTest
 {
-    [TestClass]
-    public class DragAndDropTest
+    private IWebDriver driver = null!;
+
+    [TestInitialize]
+    public void TestInitialize()
     {
-        private IWebDriver driver = null!;
+        driver = BrowserFactory.Create();
+        driver.Navigate().GoToUrl("https://jqueryui.com/droppable/");
+    }
 
-        [TestInitialize]
-        public void TestInitialize()
-        {
-            // Initialize Chrome driver
-            driver = new ChromeDriver();
-            driver.Navigate().GoToUrl("https://jqueryui.com/droppable/");
+    [TestMethod]
+    public void TestDragAndDrop()
+    {
+        // The demo lives in an iframe: switch into it before finding elements.
+        driver.SwitchTo().Frame(driver.FindElement(By.ClassName("demo-frame")));
 
-            // Maximize the browser window
-            driver.Manage().Window.Maximize();
-        }
+        IWebElement sourceElement = driver.FindElement(By.Id("draggable"));
+        IWebElement targetElement = driver.FindElement(By.Id("droppable"));
 
-        [TestMethod]
-        public void TestDragAndDrop()
-        {
-            // Switch to frame
-            driver.SwitchTo().Frame(driver.FindElement(By.ClassName("demo-frame")));
+        new Actions(driver).DragAndDrop(sourceElement, targetElement).Perform();
 
-            // Find source and target elements
-            IWebElement sourceElement = driver.FindElement(By.Id("draggable"));
-            IWebElement targetElement = driver.FindElement(By.Id("droppable"));
+        Assert.AreEqual("Dropped!", targetElement.Text);
+    }
 
-            // Perform drag and drop action
-            Actions actions = new Actions(driver);
-            actions.DragAndDrop(sourceElement, targetElement).Perform();
-        }
-
-        [TestCleanup]
-        public void TestCleanup()
-        {
-            // Close the browser
-            driver.Quit();
-        }
+    [TestCleanup]
+    public void TestCleanup()
+    {
+        driver.Quit();
     }
 }

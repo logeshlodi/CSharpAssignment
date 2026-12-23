@@ -14,14 +14,25 @@ internal static class Program
     private static void Main()
     {
         // Selenium Manager (built into Selenium 4.6+) finds or downloads the right ChromeDriver.
-        IWebDriver driver = new ChromeDriver();
+        // Set HEADLESS=true to run without a visible window (used in CI).
+        var options = new ChromeOptions();
+        bool headless = string.Equals(Environment.GetEnvironmentVariable("HEADLESS"), "true", StringComparison.OrdinalIgnoreCase);
+        if (headless)
+        {
+            options.AddArgument("--headless=new");
+            options.AddArgument("--window-size=1920,1080");
+        }
+        IWebDriver driver = new ChromeDriver(options);
 
         // try/finally: the browser is closed even when a step throws.
         try
         {
             var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
 
-            driver.Manage().Window.Maximize();
+            if (!headless)
+            {
+                driver.Manage().Window.Maximize();
+            }
             driver.Navigate().GoToUrl("https://demo.automationtesting.in/Register.html");
 
             driver.FindElement(By.Id("basicBootstrapForm")).Click();
