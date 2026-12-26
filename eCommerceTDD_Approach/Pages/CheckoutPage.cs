@@ -33,7 +33,7 @@ public class CheckoutPage
     public void EnterShippingDetails(string firstName, string lastName, string emailAddress, string country, string city, string address, string postalCode, string phoneNumber)
     {
         // Enter shipping details in the checkout form
-        utility.WaitForElementToBeVisible(By.Id("BillingNewAddress_FirstName"), 5);
+        utility.WaitForElementToBeVisible(By.Id("BillingNewAddress_FirstName"), Utility.DefaultTimeoutSeconds);
         driver.FindElement(By.Id("BillingNewAddress_FirstName")).Clear();
         driver.FindElement(By.Id("BillingNewAddress_FirstName")).SendKeys(firstName);
         driver.FindElement(By.Id("BillingNewAddress_LastName")).Clear();
@@ -55,46 +55,46 @@ public class CheckoutPage
     {
         // Click on Continue button to proceed to payment step
         driver.FindElement(By.XPath("(//input[@title='Continue'])[1]")).Click();
-        utility.WaitForElementToBeVisible(By.XPath("//input[contains(@id,'PickUpInStore')]"), 5);
+        utility.WaitForElementToBeVisible(By.XPath("//input[contains(@id,'PickUpInStore')]"), Utility.DefaultTimeoutSeconds);
     }
 
     public void ClickShippingAddressContinueButton()
     {
         // Click on Continue button to proceed to payment step
         driver.FindElement(By.XPath("(//input[@title='Continue'])[2]")).Click();
-        utility.WaitForElementToBeVisible(By.XPath("//input[@id='shippingoption_0']"), 5);
+        utility.WaitForElementToBeVisible(By.XPath("//input[@id='shippingoption_0']"), Utility.DefaultTimeoutSeconds);
     }
 
     public void SelectShippingMethod(string shippingMethod)
     {
         // Select the desired shipping method
         driver.FindElement(By.CssSelector($"input[name='shippingoption'][value='{shippingMethod}']")).Click();
-        utility.WaitForElementToBeVisible(By.XPath("(//input[@value='Continue'])[3]"), 5);
+        utility.WaitForElementToBeVisible(By.XPath("(//input[@value='Continue'])[3]"), Utility.DefaultTimeoutSeconds);
         driver.FindElement(By.XPath("(//input[@value='Continue'])[3]")).Click();
-        utility.WaitForElementToBeVisible(By.XPath("//input[@id='paymentmethod_0']"), 5);
+        utility.WaitForElementToBeVisible(By.XPath("//input[@id='paymentmethod_0']"), Utility.DefaultTimeoutSeconds);
     }
 
     public void SelectPaymentMethod(string paymentMethod)
     {
         // Select the desired payment method
         driver.FindElement(By.CssSelector($"input[name='paymentmethod'][value='{paymentMethod}']")).Click();
-        utility.WaitForElementToBeVisible(By.XPath("(//input[@value='Continue'])[4]"), 5);
+        utility.WaitForElementToBeVisible(By.XPath("(//input[@value='Continue'])[4]"), Utility.DefaultTimeoutSeconds);
         driver.FindElement(By.XPath("(//input[@value='Continue'])[4]")).Click();
-        utility.WaitForElementToBeVisible(By.XPath("(//input[@value='Continue'])[5]"), 5);
+        utility.WaitForElementToBeVisible(By.XPath("(//input[@value='Continue'])[5]"), Utility.DefaultTimeoutSeconds);
     }
 
     public void SelectPaymentInfoMethod()
     {
         // Select the desired payment information method
         driver.FindElement(By.XPath("(//input[@value='Continue'])[5]")).Click();
-        utility.WaitForElementToBeVisible(By.XPath("(//input[@type='button'])[7]"), 5);
+        utility.WaitForElementToBeVisible(By.XPath("(//input[@type='button'])[7]"), Utility.DefaultTimeoutSeconds);
     }
 
     public void ClickPlaceOrderButton()
     {
         // Click on Place Order button to complete the order
         driver.FindElement(By.XPath("(//input[@type='button'])[7]")).Click();
-        utility.WaitForElementToBeVisible(By.XPath("//div[@class='section order-completed']"), 10);
+        utility.WaitForElementToBeVisible(By.XPath("//div[@class='section order-completed']"), Utility.DefaultTimeoutSeconds);
     }
 
     public string GetOrderNumber()
@@ -107,7 +107,7 @@ public class CheckoutPage
     {
         // Verify the order details
         driver.FindElement(By.XPath("//a[contains(.,'Click here for order details.')]")).Click();
-        utility.WaitForElementToBeVisible(By.XPath("//h1[contains(.,'Order information')]"), 10);
+        utility.WaitForElementToBeVisible(By.XPath("//h1[contains(.,'Order information')]"), Utility.DefaultTimeoutSeconds);
     }
 
     public bool ReviewOrderInfo(string itemName)

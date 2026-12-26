@@ -32,7 +32,7 @@ public class RegisterPage
     public string RegisterNewCustomer(string emailAddress, string newPassword)
     {
         driver.FindElement(registerLink).Click();
-        utility.WaitForElementToBeVisible(firstName, 10);
+        utility.WaitForElementToBeVisible(firstName, Utility.DefaultTimeoutSeconds);
 
         driver.FindElement(genderMale).Click();
         driver.FindElement(firstName).SendKeys("Test");
@@ -42,7 +42,7 @@ public class RegisterPage
         driver.FindElement(confirmPassword).SendKeys(newPassword);
         driver.FindElement(registerButton).Click();
 
-        return utility.WaitForElementToBeVisible(result, 10).Text;
+        return utility.WaitForElementToBeVisible(result, Utility.DefaultTimeoutSeconds).Text;
     }
 
     /// <summary>Unique, obviously fake account details for one test run.</summary>

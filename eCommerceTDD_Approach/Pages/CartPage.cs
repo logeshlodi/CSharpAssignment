@@ -17,13 +17,13 @@ public class CartPage
     {
         // Click on Edit link for the specific item in the cart
         driver.FindElement(By.CssSelector($"[data-productid='{itemName}'] .edit-item")).Click();
-        utility.WaitForElementToBeVisible(By.CssSelector(".page-title"), 5);
+        utility.WaitForElementToBeVisible(By.CssSelector(".page-title"), Utility.DefaultTimeoutSeconds);
     }
     public void RemoveFromCart(string itemName)
     {
         // Click on Remove button for the specific item in the cart
         driver.FindElement(By.CssSelector($"[data-productid='{itemName}'] .remove-from-cart")).Click();
-        utility.WaitForElementToBeVisible(By.CssSelector($"[data-productid='{itemName}'] .remove-from-cart"), 5);
+        utility.WaitForElementToBeVisible(By.CssSelector($"[data-productid='{itemName}'] .remove-from-cart"), Utility.DefaultTimeoutSeconds);
     }
 
     public bool IsItemPresentInCart(string itemName)
@@ -36,12 +36,12 @@ public class CartPage
     {
         // Click on Terms & Condition checkbox
         driver.FindElement(By.XPath("//input[@id='termsofservice']")).Click();
-        utility.WaitForElementToBeVisible(By.CssSelector(".page-title"), 5);
+        utility.WaitForElementToBeVisible(By.CssSelector(".page-title"), Utility.DefaultTimeoutSeconds);
     }
     public void ClickCheckoutButton()
     {
         // Click on Checkout button to proceed to checkout
         driver.FindElement(By.CssSelector(".checkout-button")).Click();
-        utility.WaitForElementToBeVisible(By.CssSelector(".page-title"), 5);
+        utility.WaitForElementToBeVisible(By.CssSelector(".page-title"), Utility.DefaultTimeoutSeconds);
     }
 }
