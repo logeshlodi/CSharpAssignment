@@ -153,6 +153,8 @@ These folders are git-ignored. In CI they are uploaded as the `browser-example-r
 | `SessionNotCreatedException` / driver version mismatch | Update the browser; Selenium Manager then downloads a matching driver. Behind a proxy, set `HTTPS_PROXY`. |
 | `ElementClickInterceptedException` on DEMOQA pages | Ads covered the element; the code scrolls it into view. Run headless or with a larger window. |
 | Keyboard copy/paste test fails on macOS | The test uses Cmd on macOS automatically; check that the browser window has focus. |
+| Copy/paste test says the paste never reached the permanent address | An advert or a layout shift took the click. The test removes adverts and tries the chords 3 times; keep the browser window in front while it runs. |
+| Checkout test: "No Add to cart button in the search results" | The message shows what the search page said. Check `SearchItem` still exists on the shop; the demo shop is sometimes slow, so the page objects wait up to 15 seconds. |
 | A practice site is down or changed | See the weekly CI run; update locators in one place (the page object or test). |
 
 ## Best practices shown here

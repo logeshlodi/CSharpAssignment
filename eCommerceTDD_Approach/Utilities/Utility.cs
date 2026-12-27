@@ -5,6 +5,12 @@ namespace eCommerceTDD_Approach;
 
 public class Utility
 {
+    /// <summary>
+    /// Default wait for the page objects. Dec 2026: raised from 5 seconds, because the live demo
+    /// shop sometimes takes longer than that to answer from a CI runner.
+    /// </summary>
+    public const int DefaultTimeoutSeconds = 15;
+
     private readonly IWebDriver driver;
 
     public Utility(IWebDriver driver)

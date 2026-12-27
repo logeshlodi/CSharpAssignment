@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12 - Live-site fixes
+- Every browser example still runs against its live practice site (DEMOQA, the-internet, jQuery UI, Tricentis Demo Web Shop); no site had to move.
+- Assignment 3 copy/paste: removes adverts, scrolls into view and retries the chords until the paste lands, because the live run sometimes lost the paste.
+- Assignment 4 checkout: clears the search box, waits for the search results before Add to cart, explains a missing button, and waits up to 15 seconds per step on the slow demo shop.
+
 ## 2026-12 - Modernization
 ### Phase 1: foundation
 - .NET 6 → .NET 10 LTS; `Directory.Build.props`, Central Package Management, `global.json`, `.slnx`.
