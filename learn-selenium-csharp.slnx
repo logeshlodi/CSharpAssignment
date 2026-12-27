@@ -1,0 +1,8 @@
+<Solution>
+  <!-- Projects are named LessonNN.Topic, in learning order. -->
+  <Project Path="Lesson01.CarRental/Lesson01.CarRental.csproj" />
+  <Project Path="Lesson01.CarRental.Tests/Lesson01.CarRental.Tests.csproj" />
+  <Project Path="Lesson02.FormRegistration/Lesson02.FormRegistration.csproj" />
+  <Project Path="Lesson03.ActionsClass/Lesson03.ActionsClass.csproj" />
+  <Project Path="Lesson04.EcommerceTdd/Lesson04.EcommerceTdd.csproj" />
+</Solution>

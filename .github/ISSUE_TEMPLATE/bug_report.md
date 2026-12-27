@@ -4,7 +4,7 @@ about: An example fails to build or run
 labels: bug
 ---
 
-**Which assignment?** (1 CarOnRent, 2 form, 3 Actions, 4 e-commerce)
+**Which assignment?** (1 car rental, 2 form, 3 Actions, 4 e-commerce)
 
 **What happened** (error message or failing step):
 

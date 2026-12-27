@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Target framework, nullable and implicit usings come from Directory.Build.props. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>SeleniumCSharp.Lesson01.CarRental</RootNamespace>
+  </PropertyGroup>
+
+</Project>

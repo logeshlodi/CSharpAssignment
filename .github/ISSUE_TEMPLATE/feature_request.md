@@ -8,4 +8,4 @@ labels: enhancement
 
 **Why it helps a learner**:
 
-**Where it fits in the roadmap** (see docs/LEARNING-ROADMAP.md):
+**Where it fits in the roadmap** (see docs/learning-roadmap.md):

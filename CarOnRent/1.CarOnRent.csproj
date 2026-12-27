@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-
-  <!-- Target framework, nullable and implicit usings come from Directory.Build.props. -->
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <RootNamespace>CarOnRent</RootNamespace>
-  </PropertyGroup>
-
-</Project>

@@ -1,5 +1,5 @@
 {
-  "dotnet.defaultSolution": "Assignment.slnx",
+  "dotnet.defaultSolution": "learn-selenium-csharp.slnx",
   "files.exclude": {
     "**/bin": true,
     "**/obj": true

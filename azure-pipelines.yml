@@ -24,14 +24,14 @@ steps:
       packageType: sdk
       useGlobalJson: true
 
-  - script: dotnet restore Assignment.slnx
+  - script: dotnet restore learn-selenium-csharp.slnx
     displayName: Restore NuGet packages
 
-  - script: dotnet build Assignment.slnx --configuration $(buildConfiguration) --no-restore -warnaserror
+  - script: dotnet build learn-selenium-csharp.slnx --configuration $(buildConfiguration) --no-restore -warnaserror
     displayName: Build
 
-  - script: dotnet run --project CarOnRent/1.CarOnRent.csproj --configuration $(buildConfiguration) --no-build
-    displayName: Run assignment 1 (CarOnRent)
+  - script: dotnet run --project Lesson01.CarRental/Lesson01.CarRental.csproj --configuration $(buildConfiguration) --no-build
+    displayName: Run lesson 1 (CarRental)
 
-  - script: dotnet test Assignment.slnx --configuration $(buildConfiguration) --no-build --list-tests
+  - script: dotnet test learn-selenium-csharp.slnx --configuration $(buildConfiguration) --no-build --list-tests
     displayName: List discovered tests
