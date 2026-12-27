@@ -39,16 +39,16 @@ jobs:
           global-json-file: global.json
 
       - name: Restore
-        run: dotnet restore Assignment.slnx
+        run: dotnet restore learn-selenium-csharp.slnx
 
       - name: Build (warnings fail the build)
-        run: dotnet build Assignment.slnx --configuration Release --no-restore -warnaserror
+        run: dotnet build learn-selenium-csharp.slnx --configuration Release --no-restore -warnaserror
 
-      - name: Run assignment 1 (CarOnRent console app)
-        run: dotnet run --project CarOnRent/1.CarOnRent.csproj --configuration Release --no-build
+      - name: Run lesson 1 (CarRental console app)
+        run: dotnet run --project Lesson01.CarRental/Lesson01.CarRental.csproj --configuration Release --no-build
 
-      - name: Unit tests (assignment 1)
-        run: dotnet test CarOnRent.Tests/1.CarOnRent.Tests.csproj --configuration Release --no-build
+      - name: Unit tests (lesson 1)
+        run: dotnet test Lesson01.CarRental.Tests/Lesson01.CarRental.Tests.csproj --configuration Release --no-build
 
   browser-examples:
     name: Browser examples (Chrome, headless)
@@ -67,18 +67,18 @@ jobs:
           global-json-file: global.json
 
       - name: Build
-        run: dotnet build Assignment.slnx --configuration Release
+        run: dotnet build learn-selenium-csharp.slnx --configuration Release
 
-      - name: Assignment 2 - registration form (console app)
-        run: dotnet run --project SeleniumFormRegistration/2.SeleniumFormRegistration.csproj --configuration Release --no-build
+      - name: Lesson 2 - registration form (console app)
+        run: dotnet run --project Lesson02.FormRegistration/Lesson02.FormRegistration.csproj --configuration Release --no-build
 
-      - name: Assignment 3 - Actions class (MSTest)
+      - name: Lesson 3 - Actions class (MSTest)
         if: success() || failure()
-        run: dotnet test SeleniumActionsClass/3.SeleniumActionsClass.csproj --configuration Release --no-build --logger "trx;LogFileName=actions.trx" --results-directory TestResults
+        run: dotnet test Lesson03.ActionsClass/Lesson03.ActionsClass.csproj --configuration Release --no-build --logger "trx;LogFileName=actions.trx" --results-directory TestResults
 
-      - name: Assignment 4 - e-commerce checkout (NUnit, POM, ExtentReports)
+      - name: Lesson 4 - e-commerce checkout (NUnit, POM, ExtentReports)
         if: success() || failure()
-        run: dotnet test eCommerceTDD_Approach/4.eCommerceTDD_Approach.csproj --configuration Release --no-build --logger "trx;LogFileName=ecommerce.trx" --results-directory TestResults
+        run: dotnet test Lesson04.EcommerceTdd/Lesson04.EcommerceTdd.csproj --configuration Release --no-build --logger "trx;LogFileName=ecommerce.trx" --results-directory TestResults
 
       - name: Upload reports, screenshots and logs
         if: always()
@@ -87,7 +87,7 @@ jobs:
           name: browser-example-results
           path: |
             TestResults/
-            eCommerceTDD_Approach/bin/Release/net10.0/Reports/
-            eCommerceTDD_Approach/bin/Release/net10.0/Screenshots/
-            eCommerceTDD_Approach/bin/Release/net10.0/Logs/
+            Lesson04.EcommerceTdd/bin/Release/net10.0/Reports/
+            Lesson04.EcommerceTdd/bin/Release/net10.0/Screenshots/
+            Lesson04.EcommerceTdd/bin/Release/net10.0/Logs/
           if-no-files-found: ignore

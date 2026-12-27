@@ -11,16 +11,16 @@ tools. Each assignment builds on the one before, so work through them in order.
 
 | # | Project | What you learn | Framework |
 |---|---------|----------------|-----------|
-| 1 | `CarOnRent` (+ `CarOnRent.Tests`) | Classes, inheritance, `virtual`/`override`, interfaces, polymorphism, unit tests with data rows | Console + MSTest |
-| 2 | `SeleniumFormRegistration` | Locators, text boxes, radio buttons, check boxes, `SelectElement`, autocomplete, file upload, explicit waits, JavaScript execution | Console |
-| 3 | `SeleniumActionsClass` | `Actions`: drag and drop in an iframe, mouse hover, keyboard chords | MSTest |
-| 4 | `eCommerceTDD_Approach` | TDD, Page Object Model, factory pattern, configuration and secrets, ExtentReports, NLog, screenshots on failure | NUnit |
+| 1 | `Lesson01.CarRental` (+ `Lesson01.CarRental.Tests`) | Classes, inheritance, `virtual`/`override`, interfaces, polymorphism, unit tests with data rows | Console + MSTest |
+| 2 | `Lesson02.FormRegistration` | Locators, text boxes, radio buttons, check boxes, `SelectElement`, autocomplete, file upload, explicit waits, JavaScript execution | Console |
+| 3 | `Lesson03.ActionsClass` | `Actions`: drag and drop in an iframe, mouse hover, keyboard chords | MSTest |
+| 4 | `Lesson04.EcommerceTdd` | TDD, Page Object Model, factory pattern, configuration and secrets, ExtentReports, NLog, screenshots on failure | NUnit |
 
 ## Learning objectives
 - Write object-oriented C# and prove it with fast unit tests.
 - Drive a browser with Selenium 4: find elements reliably, wait correctly, and handle frames, hovers, drag and drop, file uploads and drop-downs.
 - Structure UI tests the way teams do: page objects, a driver factory, external configuration, reports, logs and CI.
-- Prepare for interviews with the questions and scenarios in [docs/INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md).
+- Prepare for interviews with the questions and scenarios in [docs/interview-prep.md](docs/interview-prep.md).
 
 ## Technology stack
 | Area | Choice |
@@ -36,17 +36,17 @@ tools. Each assignment builds on the one before, so work through them in order.
 ## Folder structure
 ```
 CSharpAssignment/
-├── Assignment.slnx                  # solution, projects in learning order
+├── learn-selenium-csharp.slnx       # solution, projects in learning order
 ├── Directory.Build.props            # shared target framework and compiler settings
 ├── Directory.Packages.props         # every NuGet version, in one place
 ├── global.json                      # pins the .NET 10 SDK
-├── CarOnRent/                       # 1. OOP console app
-├── CarOnRent.Tests/                 # 1. unit tests for it
-├── SeleniumFormRegistration/        # 2. form automation console app
+├── Lesson01.CarRental/              # 1. OOP console app
+├── Lesson01.CarRental.Tests/        # 1. unit tests for it
+├── Lesson02.FormRegistration/       # 2. form automation console app
 │   └── Resources/                   #    sample upload image + legacy AutoIt script
-├── SeleniumActionsClass/            # 3. Actions class tests (MSTest)
+├── Lesson03.ActionsClass/           # 3. Actions class tests (MSTest)
 │   └── Support/BrowserFactory.cs    #    BROWSER / HEADLESS switches
-├── eCommerceTDD_Approach/           # 4. POM framework (NUnit)
+├── Lesson04.EcommerceTdd/           # 4. POM framework (NUnit)
 │   ├── Pages/                       #    page objects
 │   ├── Tests/                       #    the checkout test
 │   ├── Data/                        #    test data record
@@ -68,32 +68,32 @@ No driver downloads are needed: Selenium Manager fetches the matching ChromeDriv
 ```bash
 git clone https://github.com/logeshlodi/CSharpAssignment.git
 cd CSharpAssignment
-dotnet restore Assignment.slnx
-dotnet build Assignment.slnx
+dotnet restore learn-selenium-csharp.slnx
+dotnet build learn-selenium-csharp.slnx
 ```
 
 ## Running the examples
 ```bash
 # 1. OOP console app and its unit tests (no browser)
-dotnet run --project CarOnRent/1.CarOnRent.csproj
-dotnet test CarOnRent.Tests/1.CarOnRent.Tests.csproj
+dotnet run --project Lesson01.CarRental/Lesson01.CarRental.csproj
+dotnet test Lesson01.CarRental.Tests/Lesson01.CarRental.Tests.csproj
 
 # 2. Registration form (opens Chrome)
-dotnet run --project SeleniumFormRegistration/2.SeleniumFormRegistration.csproj
+dotnet run --project Lesson02.FormRegistration/Lesson02.FormRegistration.csproj
 
 # 3. Actions class tests
-dotnet test SeleniumActionsClass/3.SeleniumActionsClass.csproj
+dotnet test Lesson03.ActionsClass/Lesson03.ActionsClass.csproj
 
 # 4. E-commerce checkout (POM + reports)
-dotnet test eCommerceTDD_Approach/4.eCommerceTDD_Approach.csproj
+dotnet test Lesson04.EcommerceTdd/Lesson04.EcommerceTdd.csproj
 
 # Everything
-dotnet test Assignment.slnx
+dotnet test learn-selenium-csharp.slnx
 ```
 
 Run a single test with a filter:
 ```bash
-dotnet test SeleniumActionsClass/3.SeleniumActionsClass.csproj --filter "Name=TestDragAndDrop"
+dotnet test Lesson03.ActionsClass/Lesson03.ActionsClass.csproj --filter "Name=TestDragAndDrop"
 ```
 
 ### Headless and other browsers
@@ -104,15 +104,15 @@ dotnet test SeleniumActionsClass/3.SeleniumActionsClass.csproj --filter "Name=Te
 
 ```bash
 # Linux / macOS
-HEADLESS=true dotnet test SeleniumActionsClass/3.SeleniumActionsClass.csproj
+HEADLESS=true dotnet test Lesson03.ActionsClass/Lesson03.ActionsClass.csproj
 # Windows PowerShell
-$env:HEADLESS="true"; dotnet test SeleniumActionsClass/3.SeleniumActionsClass.csproj
+$env:HEADLESS="true"; dotnet test Lesson03.ActionsClass/Lesson03.ActionsClass.csproj
 ```
 
 ## Configuration (assignment 4)
 Settings are read in this order, later ones winning:
-1. `eCommerceTDD_Approach/appsettings.json` (committed defaults, no secrets)
-2. `eCommerceTDD_Approach/appsettings.local.json` (git-ignored, for your machine)
+1. `Lesson04.EcommerceTdd/appsettings.json` (committed defaults, no secrets)
+2. `Lesson04.EcommerceTdd/appsettings.local.json` (git-ignored, for your machine)
 3. Environment variables prefixed `ECOM_` (CI and secrets)
 
 | Key | Default | Purpose |
@@ -128,7 +128,7 @@ With no `Email` and `Password`, the checkout test registers a throwaway customer
 (`qa.learner.<random>@example.com`) so it needs no secrets. Never commit a real password.
 
 ## Reports, screenshots and logs (assignment 4)
-After `dotnet test`, look in `eCommerceTDD_Approach/bin/<Configuration>/net10.0/`:
+After `dotnet test`, look in `Lesson04.EcommerceTdd/bin/<Configuration>/net10.0/`:
 - `Reports/index.html`: ExtentReports Spark report
 - `Screenshots/`: PNG captured when a test fails (also linked from the report)
 - `Logs/DemoShop_<date>.log`: NLog output
@@ -141,15 +141,15 @@ These folders are git-ignored. In CI they are uploaded as the `browser-example-r
 - **Dependabot**: weekly pull requests for NuGet packages and GitHub Actions.
 
 ## IDE setup
-- **Visual Studio**: open `Assignment.slnx`; run tests from Test Explorer.
-- **Rider**: open `Assignment.slnx`; tests appear in the Unit Tests window.
+- **Visual Studio**: open `learn-selenium-csharp.slnx`; run tests from Test Explorer.
+- **Rider**: open `learn-selenium-csharp.slnx`; tests appear in the Unit Tests window.
 - **VS Code**: install the recommended extensions when prompted (`.vscode/extensions.json`), then use the Testing panel.
 
 ## Troubleshooting
 | Problem | Fix |
 |---------|-----|
 | `NETSDK1045: The current .NET SDK does not support targeting .NET 10.0` | Install the .NET 10 SDK; check `dotnet --list-sdks`. |
-| Visual Studio cannot open `Assignment.slnx` | Update to Visual Studio 2022 17.14 or later, or use 2026. |
+| Visual Studio cannot open `learn-selenium-csharp.slnx` | Update to Visual Studio 2022 17.14 or later, or use 2026. |
 | `SessionNotCreatedException` / driver version mismatch | Update the browser; Selenium Manager then downloads a matching driver. Behind a proxy, set `HTTPS_PROXY`. |
 | `ElementClickInterceptedException` on DEMOQA pages | Ads covered the element; the code scrolls it into view. Run headless or with a larger window. |
 | Keyboard copy/paste test fails on macOS | The test uses Cmd on macOS automatically; check that the browser window has focus. |
@@ -166,14 +166,14 @@ These folders are git-ignored. In CI they are uploaded as the `browser-example-r
 - Practice sites built for automation, never real production sites.
 
 ## Learning roadmap and interview preparation
-- [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md): the order to study, with what to try next.
-- [docs/INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md): beginner to advanced questions per topic, scenarios, mistakes and trade-offs.
-- [docs/ENTERPRISE-NOTES.md](docs/ENTERPRISE-NOTES.md): why teams use each approach, and when not to.
-- [docs/MIGRATION-NOTES.md](docs/MIGRATION-NOTES.md): what changed from the 2023 version.
-- [docs/VALIDATION-REPORT.md](docs/VALIDATION-REPORT.md): scores, file-by-file review, dependency and risk reports.
+- [docs/learning-roadmap.md](docs/learning-roadmap.md): the order to study, with what to try next.
+- [docs/interview-prep.md](docs/interview-prep.md): beginner to advanced questions per topic, scenarios, mistakes and trade-offs.
+- [docs/enterprise-notes.md](docs/enterprise-notes.md): why teams use each approach, and when not to.
+- [docs/migration-notes.md](docs/migration-notes.md): what changed from the 2023 version.
+- [docs/validation-report.md](docs/validation-report.md): scores, file-by-file review, dependency and risk reports.
 
 ## Future enhancements
-See the "Future improvements" section of the [validation report](docs/VALIDATION-REPORT.md#future-improvements).
+See the "Future improvements" section of the [validation report](docs/validation-report.md#future-improvements).
 
 ## Contributing and security
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).

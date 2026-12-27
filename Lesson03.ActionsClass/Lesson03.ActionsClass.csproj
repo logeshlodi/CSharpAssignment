@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>SeleniumCSharp.Lesson03.ActionsClass</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The MSTest meta-package brings the framework, adapter, test SDK and analyzers. -->
+    <PackageReference Include="MSTest" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Selenium.WebDriver" />
+    <PackageReference Include="Selenium.Support" />
+  </ItemGroup>
+
+</Project>

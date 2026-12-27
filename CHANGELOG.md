@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+### Changed
+- Shared naming convention across the learning repos: projects are now `Lesson01.CarRental`, `Lesson01.CarRental.Tests`, `Lesson02.FormRegistration`, `Lesson03.ActionsClass` and `Lesson04.EcommerceTdd` (folders, `.csproj` names and namespaces under `SeleniumCSharp.LessonNN...`).
+- Solution `Assignment.slnx` → `learn-selenium-csharp.slnx`; CI, Azure pipeline, VS Code settings and docs point at the new paths.
+- Classes: `CarOnRentTests` → `CarRentalTest`, `ECommerceTests` → `EcommerceCheckoutTest`, `Utility` → `WaitUtils`; method `ProjectedRentalAmt` → `ProjectedRentalAmount`; short variable names (`sf`, `js`, `test`, `extent`, `id`, ...) now say what they hold.
+- Docs file names are lowercase kebab-case (`docs/learning-roadmap.md`, `docs/interview-prep.md`, ...); `file_upload.au3` → `file-upload.au3`.
+- Same tests, same sites, same assertions and printed output.
+
 ## 2026-12 - Live-site fixes
 - Every browser example still runs against its live practice site (DEMOQA, the-internet, jQuery UI, Tricentis Demo Web Shop); no site had to move.
 - Assignment 3 copy/paste: removes adverts, scrolls into view and retries the chords until the paste lands, because the live run sometimes lost the paste.
