@@ -1,6 +1,6 @@
-# CSharpAssignment: Selenium C# learning assignments
+# learn-selenium-csharp: Selenium C# learning assignments
 
-[![CI](https://github.com/logeshlodi/CSharpAssignment/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/CSharpAssignment/actions/workflows/ci.yml)
+[![CI](https://github.com/logeshlodi/learn-selenium-csharp/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/learn-selenium-csharp/actions/workflows/ci.yml)
 ![.NET 10](https://img.shields.io/badge/.NET-10%20LTS-512BD4)
 ![Selenium 4](https://img.shields.io/badge/Selenium-4.55-43B02A)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow)
@@ -35,7 +35,7 @@ tools. Each assignment builds on the one before, so work through them in order.
 
 ## Folder structure
 ```
-CSharpAssignment/
+learn-selenium-csharp/
 ├── learn-selenium-csharp.slnx       # solution, projects in learning order
 ├── Directory.Build.props            # shared target framework and compiler settings
 ├── Directory.Packages.props         # every NuGet version, in one place
@@ -66,8 +66,8 @@ No driver downloads are needed: Selenium Manager fetches the matching ChromeDriv
 
 ## Getting started
 ```bash
-git clone https://github.com/logeshlodi/CSharpAssignment.git
-cd CSharpAssignment
+git clone https://github.com/logeshlodi/learn-selenium-csharp.git
+cd learn-selenium-csharp
 dotnet restore learn-selenium-csharp.slnx
 dotnet build learn-selenium-csharp.slnx
 ```
