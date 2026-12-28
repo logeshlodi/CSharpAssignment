@@ -80,7 +80,10 @@ public partial class TablesDatesAndWaitsTests : WebControlsTest
         wanted = new DateTime(wanted.Year, wanted.Month, 15, 0, 0, 0, DateTimeKind.Local);
 
         Open("https://jqueryui.com/datepicker/");
-        Driver.SwitchTo().Frame(Driver.FindElement(By.CssSelector("iframe.demo-frame")));
+        // jqueryui.com now and then serves the page without its demo frame (seen once on CI, Dec 2026),
+        // so reload until the frame is there instead of failing at once.
+        IWebElement frame = Wait(30).Until(d => d.FindElements(By.CssSelector("iframe.demo-frame")).FirstOrDefault() ?? Reloaded())!;
+        Driver.SwitchTo().Frame(frame);
         Driver.FindElement(By.Id("datepicker")).Click();
         Wait().Until(d => d.FindElement(By.Id("ui-datepicker-div")).Displayed);
         Driver.FindElement(By.CssSelector(".ui-datepicker-next")).Click();
@@ -129,5 +132,11 @@ public partial class TablesDatesAndWaitsTests : WebControlsTest
 
         Assert.That(menu, Is.SupersetOf(new[] { "Home", "About", "Contact Us", "Portfolio" }));
         Assert.That(gallery, Is.InRange(0, 1));
+    }
+
+    private IWebElement? Reloaded()
+    {
+        Driver.Navigate().Refresh();
+        return null;
     }
 }
