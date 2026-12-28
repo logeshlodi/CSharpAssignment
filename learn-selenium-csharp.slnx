@@ -5,4 +5,8 @@
   <Project Path="Lesson02.FormRegistration/Lesson02.FormRegistration.csproj" />
   <Project Path="Lesson03.ActionsClass/Lesson03.ActionsClass.csproj" />
   <Project Path="Lesson04.EcommerceTdd/Lesson04.EcommerceTdd.csproj" />
+  <Project Path="Lesson05.CSharpBasics.Tests/Lesson05.CSharpBasics.Tests.csproj" />
+  <Project Path="Lesson06.NUnitFramework/Lesson06.NUnitFramework.csproj" />
+  <Project Path="Lesson07.ReqnrollBdd/Lesson07.ReqnrollBdd.csproj" />
+  <Project Path="Lesson08.ApiTesting/Lesson08.ApiTesting.csproj" />
 </Solution>

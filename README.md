@@ -7,7 +7,8 @@
 
 Four assignments, from plain C# to a small Page Object Model framework, written while learning
 Selenium with C# (Udemy course, 2023) and modernized in December 2026 to .NET 10 and current
-tools. Each assignment builds on the one before, so work through them in order.
+tools, then four more lessons: C# basics as tests, an NUnit framework, BDD with Reqnroll and API
+tests. Each lesson builds on the one before, so work through them in order.
 
 | # | Project | What you learn | Framework |
 |---|---------|----------------|-----------|
@@ -15,6 +16,10 @@ tools. Each assignment builds on the one before, so work through them in order.
 | 2 | `Lesson02.FormRegistration` | Locators, text boxes, radio buttons, check boxes, `SelectElement`, autocomplete, file upload, explicit waits, JavaScript execution | Console |
 | 3 | `Lesson03.ActionsClass` | `Actions`: drag and drop in an iframe, mouse hover, keyboard chords | MSTest |
 | 4 | `Lesson04.EcommerceTdd` | TDD, Page Object Model, factory pattern, configuration and secrets, ExtentReports, NLog, screenshots on failure | NUnit |
+| 5 | `Lesson05.CSharpBasics.Tests` | The C# a tester uses daily, each fact a test: value and reference types, nullable values, strings, LINQ, records, interfaces and inheritance, pattern matching, exceptions, `async`/`await` | NUnit |
+| 6 | `Lesson06.NUnitFramework` | NUnit in depth (`TestCase`, `TestCaseSource` from CSV, `Combinatorial`, `Retry`, `DependsOnTest`, `Assume`, multiple-assert scopes) and a UI framework: base test, screenshot attached on failure, page objects, smoke and sanity categories, parallel runs | NUnit |
+| 7 | `Lesson07.ReqnrollBdd` | BDD with Reqnroll (SpecFlow's successor): Background, Rule, Scenario Outline, data tables, context injection, tagged hooks | Reqnroll + NUnit |
+| 8 | `Lesson08.ApiTesting` | API tests with `HttpClient` and `System.Text.Json` against an in-memory ASP.NET Core API: status codes, headers, typed bodies, JSON shape, auth, negative cases, retries and timeouts with fake handlers | NUnit |
 
 ## Learning objectives
 - Write object-oriented C# and prove it with fast unit tests.
@@ -46,6 +51,10 @@ learn-selenium-csharp/
 │   └── Resources/                   #    sample upload image + legacy AutoIt script
 ├── Lesson03.ActionsClass/           # 3. Actions class tests (MSTest)
 │   └── Support/BrowserFactory.cs    #    BROWSER / HEADLESS switches
+├── Lesson05.CSharpBasics.Tests/     # 5. C# basics as NUnit tests (no browser)
+├── Lesson06.NUnitFramework/         # 6. NUnit features + base test, page objects, local Site/ and Data/
+├── Lesson07.ReqnrollBdd/            # 7. Features/*.feature, Steps/, Domain/ShoppingCart.cs
+├── Lesson08.ApiTesting/             # 8. PracticeApi (in-memory) and HttpClient tests
 ├── Lesson04.EcommerceTdd/           # 4. POM framework (NUnit)
 │   ├── Pages/                       #    page objects
 │   ├── Tests/                       #    the checkout test
@@ -86,6 +95,13 @@ dotnet test Lesson03.ActionsClass/Lesson03.ActionsClass.csproj
 
 # 4. E-commerce checkout (POM + reports)
 dotnet test Lesson04.EcommerceTdd/Lesson04.EcommerceTdd.csproj
+
+# 5 to 8: no browser needed (lesson 6's UI tests use a local page, so they need Chrome)
+dotnet test Lesson05.CSharpBasics.Tests/Lesson05.CSharpBasics.Tests.csproj
+dotnet test Lesson06.NUnitFramework/Lesson06.NUnitFramework.csproj --filter "TestCategory=Unit"
+dotnet test Lesson06.NUnitFramework/Lesson06.NUnitFramework.csproj --filter "TestCategory=Smoke"
+dotnet test Lesson07.ReqnrollBdd/Lesson07.ReqnrollBdd.csproj
+dotnet test Lesson08.ApiTesting/Lesson08.ApiTesting.csproj
 
 # Everything
 dotnet test learn-selenium-csharp.slnx
@@ -171,6 +187,13 @@ These folders are git-ignored. In CI they are uploaded as the `browser-example-r
 - [docs/enterprise-notes.md](docs/enterprise-notes.md): why teams use each approach, and when not to.
 - [docs/migration-notes.md](docs/migration-notes.md): what changed from the 2023 version.
 - [docs/validation-report.md](docs/validation-report.md): scores, file-by-file review, dependency and risk reports.
+
+## Credits for lessons 5 to 8
+The topics came from repositories bookmarked for learning; everything here is written fresh, nothing is copied:
+[CSharpLesons](https://github.com/nadvolod/CSharpLesons) (C# through tests, lesson 5),
+[LightPomFrameworkTutorial](https://github.com/nadvolod/LightPomFrameworkTutorial) (MIT; a base test for page objects, lesson 6),
+[Selenium_CSharp_NUnit](https://github.com/nancytuli19/Selenium_CSharp_NUnit) (smoke and sanity suites, screenshots of failures, lesson 6) and
+[SampleSeleniumPOMFramework](https://github.com/AmolLearning/SampleSeleniumPOMFramework) (MIT; SpecFlow and an API layer, lessons 7 and 8).
 
 ## Future enhancements
 See the "Future improvements" section of the [validation report](docs/validation-report.md#future-improvements).

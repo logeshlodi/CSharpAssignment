@@ -38,6 +38,26 @@ without looking at the code.
 - Try: add a second test that removes the item from the cart; reuse the page objects.
 - Next: Page Component Model, fluent page objects, dependency injection for the driver, API setup for test data.
 
+## Stage 5: C# as a tester writes it (lesson 5)
+- Read the four test classes in `Lesson05.CSharpBasics.Tests`; each test states one fact about the language.
+- Try: break a test on purpose (change an expected value) and read NUnit's failure message.
+- Try: write a LINQ query that finds the cheapest product in stock, test first.
+
+## Stage 6: an NUnit framework (lesson 6)
+- Read: `Tests/NUnitFeaturesTests.cs`, then `Support/BaseUiTest.cs`, `Pages/LoginPage.cs`, `Tests/LoginTests.cs`.
+- Concepts: data-driven tests (`TestCase`, `TestCaseSource` from a CSV file), suites by category, a base test with a screenshot attached on failure, page objects that return pages, parallel fixtures with one instance per test.
+- Try: add a row to `Data/invalid-logins.csv`; run `--filter "TestCategory=Sanity"`.
+
+## Stage 7: BDD with Reqnroll (lesson 7)
+- Read: `Features/ShoppingCart.feature`, then `Steps/ShoppingCartSteps.cs`.
+- Concepts: Background, Rule, Scenario Outline, data tables with `CreateSet`, context injection, tagged hooks.
+- Try: add a scenario for removing one of two products, reusing the existing steps only.
+
+## Stage 8: API tests (lesson 8)
+- Read: `PracticeApi.cs`, then `ProductsApiTests.cs` and `RetryingClientTests.cs`.
+- Concepts: status codes, headers, typed bodies, JSON shape, auth, negative cases; fake handlers for errors and timeouts.
+- Try: add a PUT endpoint and its tests, including a 404.
+
 ## Stage 5: CI/CD and enterprise practices
 - Read: `.github/workflows/ci.yml`, `azure-pipelines.yml`, `.github/dependabot.yml`.
 - Try: fork the repo and open a pull request; watch both jobs; download the artifact.

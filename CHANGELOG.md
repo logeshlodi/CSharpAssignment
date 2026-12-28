@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+### Added
+- Lesson 5 `Lesson05.CSharpBasics.Tests`: C# for testers as NUnit tests (types, strings, LINQ, OOP, records, pattern matching, exceptions, async).
+- Lesson 6 `Lesson06.NUnitFramework`: NUnit features (data-driven, categories, retry, order, assumptions, multiple-assert scopes) and a UI framework on a local page: base test, screenshots attached on failure, page objects, smoke and sanity suites, CSV test data.
+- Lesson 7 `Lesson07.ReqnrollBdd`: BDD with Reqnroll 3 and NUnit 4 (Reqnroll is tested with NUnit 4, so this project overrides the NUnit version).
+- Lesson 8 `Lesson08.ApiTesting`: API tests with HttpClient against an in-memory ASP.NET Core API, plus retry and timeout tests with fake handlers.
+- Topics from the bookmarked CSharpLesons, LightPomFrameworkTutorial, Selenium_CSharp_NUnit and SampleSeleniumPOMFramework repositories, credited in the README; all code is new.
 ### Restored from the old version
 - Run options from the 2023 `azure-pipelines.yml` that had been dropped: unit tests with code coverage
   (`dotnet test --collect:"XPlat Code Coverage"`) and `dotnet publish` of the console app, kept as
