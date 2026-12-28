@@ -149,6 +149,18 @@ References: [GitHub Actions for .NET](https://learn.microsoft.com/dotnet/devops/
 
 ---
 
+## Lessons 5 to 8: C#, NUnit, BDD and API tests
+1. Value type or reference type: what happens when you copy each? *A value is copied; a reference points to the same object.* [`TypesAndStringsTests`]
+2. What does LINQ give a tester? *Filtering, sorting and counting the elements or rows a test read, in one readable line.* [`CollectionsAndLinqTests`]
+3. Why records for test data? *Value equality and a readable ToString, so assertions and failure messages are clear.* [`ObjectOrientedTests`]
+4. `TestCase` versus `TestCaseSource`? *Constants in attributes versus cases built in code or read from a file.* [`NUnitFeaturesTests`, `LoginTests`]
+5. How do you attach a screenshot to a failed NUnit test? *In `[TearDown]`, check the outcome, save it, call `TestContext.AddTestAttachment`.* [`BaseUiTest`]
+6. How do tests run in parallel safely in NUnit? *`[Parallelizable]` plus `FixtureLifeCycle(InstancePerTestCase)`, so no driver field is shared.*
+7. Reqnroll or SpecFlow? *Reqnroll: the maintained, open-source continuation of SpecFlow, which reached end of life.* [`Lesson07.ReqnrollBdd`]
+8. How do step classes share state? *Context injection: a class asked for in several step constructors is one object per scenario.*
+9. How do you test an API without a deployed service? *An in-memory server (ASP.NET Core TestServer) or a stub; for clients, a fake `HttpMessageHandler`.* [`ProductsApiTests`, `RetryingClientTests`]
+10. What does HttpClient throw on a timeout? *`TaskCanceledException`.*
+
 ## Quick-fire questions
 - `driver.Close()` vs `driver.Quit()`?
 - `FindElement` vs `FindElements` when nothing matches?

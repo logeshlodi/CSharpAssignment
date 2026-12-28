@@ -62,6 +62,13 @@ jobs:
           test -n "$report" || { echo "No coverage.cobertura.xml found"; exit 1; }
           grep -o '<coverage [^>]*line-rate="[^"]*"' "$report"
 
+      - name: Lessons 5 to 8 (no browser)
+        run: |
+          dotnet test Lesson05.CSharpBasics.Tests/Lesson05.CSharpBasics.Tests.csproj --configuration Release --no-build
+          dotnet test Lesson06.NUnitFramework/Lesson06.NUnitFramework.csproj --configuration Release --no-build --filter "TestCategory=Unit"
+          dotnet test Lesson07.ReqnrollBdd/Lesson07.ReqnrollBdd.csproj --configuration Release --no-build
+          dotnet test Lesson08.ApiTesting/Lesson08.ApiTesting.csproj --configuration Release --no-build
+
       - name: Publish lesson 1 (dotnet publish)
         run: dotnet publish Lesson01.CarRental/Lesson01.CarRental.csproj --configuration Release --no-build --output publish/Lesson01.CarRental
 
@@ -108,6 +115,10 @@ jobs:
       - name: Lesson 4 - e-commerce checkout (NUnit, POM, ExtentReports)
         if: success() || failure()
         run: dotnet test Lesson04.EcommerceTdd/Lesson04.EcommerceTdd.csproj --configuration Release --no-build --logger "trx;LogFileName=ecommerce.trx" --results-directory TestResults
+
+      - name: Lesson 6 - NUnit UI framework on a local page (smoke and sanity)
+        if: success() || failure()
+        run: dotnet test Lesson06.NUnitFramework/Lesson06.NUnitFramework.csproj --configuration Release --no-build --filter "TestCategory=Browser" --logger "trx;LogFileName=nunit-framework.trx" --results-directory TestResults
 
       - name: Upload reports, screenshots and logs
         if: always()

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Lesson 6: a local login page for the NUnit framework examples. Practice users only. -->
+<head><meta charset="utf-8"><title>Online Store - Log in</title></head>
+<body>
+<h1>Online Store</h1>
+<form id="login">
+  <label for="email">Email</label> <input id="email" type="email">
+  <label for="password">Password</label> <input id="password" type="password">
+  <button id="submit" type="submit">Log in</button>
+</form>
+<p id="message" role="status"></p>
+<section id="account" hidden><h2>My account</h2><p id="welcome"></p><a id="logout" href="#">Log out</a></section>
+<script>
+  const users = { 'learner@example.test': { password: 'practice-only', name: 'Learner' } };
+  document.getElementById('login').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const message = document.getElementById('message');
+    if (!email || !password) { message.textContent = 'Email and password are required'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { message.textContent = 'Enter a valid email address'; return; }
+    const user = users[email];
+    if (!user || user.password !== password) { message.textContent = 'Login was unsuccessful'; return; }
+    document.getElementById('login').hidden = true;
+    message.textContent = '';
+    document.getElementById('welcome').textContent = 'Welcome, ' + user.name;
+    document.getElementById('account').hidden = false;
+  });
+  document.getElementById('logout').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('account').hidden = true;
+    document.getElementById('login').hidden = false;
+  });
+</script>
+</body>
+</html>

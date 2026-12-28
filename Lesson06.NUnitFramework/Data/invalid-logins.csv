@@ -1,0 +1,6 @@
+email,password,expectedMessage
+,practice-only,Email and password are required
+learner@example.test,,Email and password are required
+not-an-email,practice-only,Enter a valid email address
+learner@example.test,wrong,Login was unsuccessful
+nobody@example.test,practice-only,Login was unsuccessful
