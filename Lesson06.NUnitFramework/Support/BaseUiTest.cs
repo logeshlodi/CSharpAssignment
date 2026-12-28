@@ -32,7 +32,9 @@ public abstract class BaseUiTest
             {
                 string folder = Path.Combine(TestContext.CurrentContext.WorkDirectory, "Screenshots");
                 Directory.CreateDirectory(folder);
-                string safeName = string.Concat(TestContext.CurrentContext.Test.Name.Select(c => Path.GetInvalidFileNameChars().Contains(c) || c == '"' ? '_' : c));
+                // A data-driven test's name holds its arguments (quotes, colons, slashes). Keep letters,
+                // digits, '-' and '_' only, so the file name works on every OS and in CI artifacts.
+                string safeName = string.Concat(TestContext.CurrentContext.Test.Name.Select(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_' ? c : '_'));
                 string file = Path.Combine(folder, safeName + ".png");
                 ((ITakesScreenshot)Driver).GetScreenshot().SaveAsFile(file);
                 // The picture shows up next to the failure in the test report (trx, IDE, Azure DevOps).

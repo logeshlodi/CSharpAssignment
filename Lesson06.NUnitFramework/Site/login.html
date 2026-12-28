@@ -4,7 +4,9 @@
 <head><meta charset="utf-8"><title>Online Store - Log in</title></head>
 <body>
 <h1>Online Store</h1>
-<form id="login">
+<!-- novalidate: the page checks the address itself and shows its own message. Without it the
+     browser's built-in check on type="email" stops the form first, and no message appears. -->
+<form id="login" novalidate>
   <label for="email">Email</label> <input id="email" type="email">
   <label for="password">Password</label> <input id="password" type="password">
   <button id="submit" type="submit">Log in</button>
