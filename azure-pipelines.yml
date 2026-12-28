@@ -5,6 +5,8 @@
 # - The "Deploy to Azure App Service" job is removed: this repo is a set of console
 #   apps and UI tests, not a web app, and the job only held placeholder names.
 # - Automatic triggers stay off, as before; run it by hand from Azure DevOps.
+# - Kept from the 2023 version: tests with code coverage ("XPlat Code Coverage") and
+#   "dotnet publish" with the output saved as a pipeline artifact.
 
 trigger: none
 pr: none
@@ -35,3 +37,20 @@ steps:
 
   - script: dotnet test learn-selenium-csharp.slnx --configuration $(buildConfiguration) --no-build --list-tests
     displayName: List discovered tests
+
+  - script: dotnet test Lesson01.CarRental.Tests/Lesson01.CarRental.Tests.csproj --configuration $(buildConfiguration) --no-build --collect:"XPlat Code Coverage" --results-directory $(Agent.TempDirectory)/coverage
+    displayName: Run unit tests with code coverage
+
+  - task: PublishCodeCoverageResults@2
+    displayName: Publish code coverage
+    inputs:
+      summaryFileLocation: $(Agent.TempDirectory)/coverage/**/coverage.cobertura.xml
+
+  - script: dotnet publish Lesson01.CarRental/Lesson01.CarRental.csproj --configuration $(buildConfiguration) --no-build --output $(Build.ArtifactStagingDirectory)/Lesson01.CarRental
+    displayName: Publish artifacts (dotnet publish)
+
+  - task: PublishPipelineArtifact@1
+    displayName: Save the published app
+    inputs:
+      targetPath: $(Build.ArtifactStagingDirectory)/Lesson01.CarRental
+      artifact: Lesson01.CarRental

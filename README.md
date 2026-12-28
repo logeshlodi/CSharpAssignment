@@ -136,8 +136,8 @@ After `dotnet test`, look in `Lesson04.EcommerceTdd/bin/<Configuration>/net10.0/
 These folders are git-ignored. In CI they are uploaded as the `browser-example-results` artifact.
 
 ## CI/CD
-- **GitHub Actions** ([ci.yml](.github/workflows/ci.yml)): builds on Ubuntu and Windows with warnings as errors, runs the unit tests, then runs assignments 2, 3 and 4 headless in Chrome. It also runs every Monday to catch practice sites that change.
-- **Azure Pipelines** ([azure-pipelines.yml](azure-pipelines.yml)): the same build for Azure DevOps, started by hand.
+- **GitHub Actions** ([ci.yml](.github/workflows/ci.yml)): builds on Ubuntu and Windows with warnings as errors, runs the unit tests (also with code coverage), publishes the lesson 1 console app with `dotnet publish`, then runs assignments 2, 3 and 4 headless in Chrome. It also runs every Monday to catch practice sites that change.
+- **Azure Pipelines** ([azure-pipelines.yml](azure-pipelines.yml)): the same build for Azure DevOps, started by hand, with unit tests and code coverage, `dotnet publish` and a pipeline artifact as in the 2023 version.
 - **Dependabot**: weekly pull requests for NuGet packages and GitHub Actions.
 
 ## IDE setup

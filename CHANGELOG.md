@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+### Restored from the old version
+- Run options from the 2023 `azure-pipelines.yml` that had been dropped: unit tests with code coverage
+  (`dotnet test --collect:"XPlat Code Coverage"`) and `dotnet publish` of the console app, kept as
+  artifacts. Both run in GitHub Actions (with a check that the coverage file exists and the published
+  app starts) and are back in `azure-pipelines.yml`.
 ### Changed
 - Shared naming convention across the learning repos: projects are now `Lesson01.CarRental`, `Lesson01.CarRental.Tests`, `Lesson02.FormRegistration`, `Lesson03.ActionsClass` and `Lesson04.EcommerceTdd` (folders, `.csproj` names and namespaces under `SeleniumCSharp.LessonNN...`).
 - Solution `Assignment.slnx` → `learn-selenium-csharp.slnx`; CI, Azure pipeline, VS Code settings and docs point at the new paths.

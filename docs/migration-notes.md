@@ -37,6 +37,21 @@
 - `Reports/index.html`, ten 2023 failure screenshots (generated output)
 - `App.config`, `Extent-Config.xml`, `Utilities/Report.cs` (unused or duplicated)
 
+## Restored from the old version (Dec 28 audit)
+Every 2023 file was compared with the current projects. All four assignments and their scenarios are
+here; two run options from the old Azure pipeline had been dropped and are back:
+
+| 2023 | Now |
+|------|-----|
+| `dotnet test --configuration Release --collect:"XPlat Code Coverage"` | GitHub Actions build job and `azure-pipelines.yml` (lesson 1 unit tests; Cobertura file uploaded / published) |
+| `dotnet publish --configuration Release --output ./publish` ("Publish artifacts") | GitHub Actions build job (the published app is started once) and `azure-pipelines.yml` (pipeline artifact) |
+
+Deliberately not restored: the "Deploy to Azure App Service" job (placeholder names, and the repo has no
+web app), `App.config` and `Extent-Config.xml` (replaced by `appsettings.json` and report settings in
+code), `Utilities/Report.cs` (its per-test status logging is in `EcommerceCheckoutTest`), the old login,
+personal photo, generated report and screenshots, and the password / country fields of the
+automationtesting.in form (the DEMOQA form has none; `SelectElement` is still taught on the date fields).
+
 ## Note on git history
 Removed files and the old hardcoded login still exist in earlier commits. Removing them from
 history needs a history rewrite (for example `git filter-repo`) and a force push.
