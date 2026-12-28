@@ -39,9 +39,10 @@ without looking at the code.
 - Next: Page Component Model, fluent page objects, dependency injection for the driver, API setup for test data.
 
 ## Stage 5: C# as a tester writes it (lesson 5)
-- Read the four test classes in `Lesson05.CSharpBasics.Tests`; each test states one fact about the language.
+- Read the five test classes in `Lesson05.CSharpBasics.Tests`; each test states one fact about the language.
 - Try: break a test on purpose (change an expected value) and read NUnit's failure message.
 - Try: write a LINQ query that finds the cheapest product in stock, test first.
+- Try: in `DelegatesAndRegexTests`, write a pattern that takes the total out of `"Total: $45.50"`.
 
 ## Stage 6: an NUnit framework (lesson 6)
 - Read: `Tests/NUnitFeaturesTests.cs`, then `Support/BaseUiTest.cs`, `Pages/LoginPage.cs`, `Tests/LoginTests.cs`.
