@@ -50,6 +50,35 @@ jobs:
       - name: Unit tests (lesson 1)
         run: dotnet test Lesson01.CarRental.Tests/Lesson01.CarRental.Tests.csproj --configuration Release --no-build
 
+      # Restored from the old azure-pipelines.yml: run the tests with code coverage
+      # (coverlet.collector writes coverage.cobertura.xml) and publish the console app.
+      - name: Unit tests with code coverage (lesson 1)
+        run: dotnet test Lesson01.CarRental.Tests/Lesson01.CarRental.Tests.csproj --configuration Release --no-build --collect:"XPlat Code Coverage" --results-directory coverage
+
+      - name: Check that a coverage report was written
+        shell: bash
+        run: |
+          report=$(find coverage -name coverage.cobertura.xml | head -n 1)
+          test -n "$report" || { echo "No coverage.cobertura.xml found"; exit 1; }
+          grep -o '<coverage [^>]*line-rate="[^"]*"' "$report"
+
+      - name: Publish lesson 1 (dotnet publish)
+        run: dotnet publish Lesson01.CarRental/Lesson01.CarRental.csproj --configuration Release --no-build --output publish/Lesson01.CarRental
+
+      - name: Run the published app
+        shell: bash
+        run: dotnet publish/Lesson01.CarRental/Lesson01.CarRental.dll | grep "Combined Test:"
+
+      - name: Upload coverage and the published app
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-and-publish-${{ matrix.os }}
+          path: |
+            coverage/
+            publish/
+          if-no-files-found: ignore
+
   browser-examples:
     name: Browser examples (Chrome, headless)
     needs: build
