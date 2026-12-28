@@ -104,7 +104,7 @@ public class ExceptionsAndAsyncTests
     }
 
     [Test]
-    public void AsyncExceptionsAreCaughtWithThrowsAsync()
+    public async Task AsyncExceptionsAreCaughtWithThrowsAsync()
     {
         static async Task FailLater()
         {
@@ -112,6 +112,7 @@ public class ExceptionsAndAsyncTests
             throw new TimeoutException("the page did not load");
         }
 
-        Assert.ThrowsAsync<TimeoutException>(FailLater);
+        // In NUnit 5, ThrowsAsync returns a Task: await it, or the check never finishes.
+        await Assert.ThrowsAsync<TimeoutException>(FailLater);
     }
 }

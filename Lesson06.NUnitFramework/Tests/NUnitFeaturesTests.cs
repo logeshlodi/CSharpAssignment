@@ -80,19 +80,22 @@ public class NUnitFeaturesTests
     }
 }
 
-/// <summary>Lesson 6.2: Order runs tests in a given order; only for a real sequence, since tests should not depend on each other.</summary>
+/// <summary>
+/// Lesson 6.2: DependsOnTest runs a test after another one (NUnit 5 replaces the old Order attribute
+/// with it). Use it only for a real sequence: most tests should not depend on each other.
+/// </summary>
 [TestFixture]
 [Category("Unit")]
 public class OrderedStepsTests
 {
     private static readonly List<string> Steps = [];
 
-    [Test, Order(1)]
+    [Test]
     public void CreateTheOrder() => Steps.Add("create");
 
-    [Test, Order(2)]
+    [Test, DependsOnTest(nameof(CreateTheOrder))]
     public void PayForTheOrder() => Steps.Add("pay");
 
-    [Test, Order(3)]
+    [Test, DependsOnTest(nameof(PayForTheOrder))]
     public void TheStepsRanInOrder() => Assert.That(Steps, Is.EqualTo(new[] { "create", "pay" }));
 }

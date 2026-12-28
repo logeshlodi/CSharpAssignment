@@ -70,12 +70,12 @@ public class RetryingClientTests
     }
 
     [Test]
-    public void ATimeoutIsATaskCanceledException()
+    public async Task ATimeoutIsATaskCanceledException()
     {
         var slow = new SlowHandler();
         using var client = new HttpClient(slow) { BaseAddress = new Uri("http://practice.test"), Timeout = TimeSpan.FromMilliseconds(100) };
 
-        Assert.ThrowsAsync<TaskCanceledException>(() => client.GetAsync("/api/slow"));
+        await Assert.ThrowsAsync<TaskCanceledException>(() => client.GetAsync("/api/slow"));
     }
 
     private sealed class SlowHandler : HttpMessageHandler
