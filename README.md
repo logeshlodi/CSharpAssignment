@@ -16,10 +16,12 @@ tests. Each lesson builds on the one before, so work through them in order.
 | 2 | `Lesson02.FormRegistration` | Locators, text boxes, radio buttons, check boxes, `SelectElement`, autocomplete, file upload, explicit waits, JavaScript execution | Console |
 | 3 | `Lesson03.ActionsClass` | `Actions`: drag and drop in an iframe, mouse hover, keyboard chords | MSTest |
 | 4 | `Lesson04.EcommerceTdd` | TDD, Page Object Model, factory pattern, configuration and secrets, ExtentReports, NLog, screenshots on failure | NUnit |
-| 5 | `Lesson05.CSharpBasics.Tests` | The C# a tester uses daily, each fact a test: value and reference types, nullable values, strings, LINQ, records, interfaces and inheritance, pattern matching, exceptions, `async`/`await` | NUnit |
+| 5 | `Lesson05.CSharpBasics.Tests` | The C# a tester uses daily, each fact a test: value and reference types, nullable values, strings, LINQ, records, interfaces and inheritance, pattern matching, exceptions, `async`/`await`, delegates, events, regular expressions | NUnit |
 | 6 | `Lesson06.NUnitFramework` | NUnit in depth (`TestCase`, `TestCaseSource` from CSV, `Combinatorial`, `Retry`, `DependsOnTest`, `Assume`, multiple-assert scopes) and a UI framework: base test, screenshot attached on failure, page objects, smoke and sanity categories, parallel runs | NUnit |
 | 7 | `Lesson07.ReqnrollBdd` | BDD with Reqnroll (SpecFlow's successor): Background, Rule, Scenario Outline, data tables, context injection, tagged hooks | Reqnroll + NUnit |
 | 8 | `Lesson08.ApiTesting` | API tests with `HttpClient` and `System.Text.Json` against an in-memory ASP.NET Core API: status codes, headers, typed bodies, JSON shape, auth, negative cases, retries and timeouts with fake handlers | NUnit |
+
+Looking for one thing? [docs/topic-finder.md](docs/topic-finder.md) lists every topic and where it is.
 
 ## Learning objectives
 - Write object-oriented C# and prove it with fast unit tests.
