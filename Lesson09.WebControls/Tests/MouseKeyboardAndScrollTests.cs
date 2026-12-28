@@ -98,14 +98,22 @@ public class MouseKeyboardAndScrollTests : WebControlsTest
         for (int round = 0; round < 3; round++)
         {
             int before = Driver.FindElements(blocks).Count;
-            Js("window.scrollTo(0, document.body.scrollHeight);");
-            Wait(15).Until(d => d.FindElements(blocks).Count > before);
+            // Scroll again on every check: a scroll that lands while the previous block is still
+            // loading is ignored by the page, and CI then waited forever (Dec 2026).
+            Wait(15).Until(d =>
+            {
+                Js("window.scrollTo(0, document.body.scrollHeight);");
+                return d.FindElements(blocks).Count > before;
+            });
         }
 
         // The Actions wheel, Selenium 4's way to scroll without JavaScript
         int beforeWheel = Driver.FindElements(blocks).Count;
-        new Actions(Driver).ScrollByAmount(0, 5000).Perform();
-        Wait(15).Until(d => d.FindElements(blocks).Count > beforeWheel);
+        Wait(15).Until(d =>
+        {
+            new Actions(Driver).ScrollByAmount(0, 5000).Perform();
+            return d.FindElements(blocks).Count > beforeWheel;
+        });
 
         Assert.That(Driver.FindElements(blocks), Has.Count.GreaterThanOrEqualTo(start + 4));
     }

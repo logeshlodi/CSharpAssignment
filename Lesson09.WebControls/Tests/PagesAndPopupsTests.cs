@@ -97,8 +97,9 @@ public class PagesAndPopupsTests : WebControlsTest
         using (Assert.EnterMultipleScope())
         {
             Assert.That(box.Selected, Is.True);
-            // The light DOM has a twin that the shadow root does not show
-            Assert.That(Driver.FindElement(By.CssSelector("custom-checkbox-element input")).Displayed, Is.False);
+            // A normal search of the page cannot see inside the shadow root, so it finds no ticked box.
+            // (Dec 2026: the old check looked for a light-DOM twin, which CI could not find on the live page.)
+            Assert.That(Driver.FindElements(By.CssSelector("custom-checkbox-element input:checked")), Is.Empty);
         }
     }
 

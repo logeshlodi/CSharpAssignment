@@ -61,6 +61,12 @@ public partial class TablesDatesAndWaitsTests : WebControlsTest
             Assert.That(names, Is.Unique);
         }
 
+        // Back to page 1 first: DataTables keeps the current page when the size changes, so on the
+        // last page "25 per page" would show 51 to 57 (CI caught this, Dec 2026).
+        string last = Driver.FindElement(info).Text;
+        ClickInView(Driver.FindElements(By.CssSelector("button.dt-paging-button")).First(b => b.Text.Trim() == "1"));
+        Wait().Until(d => d.FindElement(info).Text != last);
+
         // The page size is a real <select>
         new SelectElement(Driver.FindElement(By.CssSelector("select.dt-input"))).SelectByValue("25");
         Wait().Until(d => d.FindElement(info).Text.StartsWith("Showing 1 to 25 ", StringComparison.Ordinal));
