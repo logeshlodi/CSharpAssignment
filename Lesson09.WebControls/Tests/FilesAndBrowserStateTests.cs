@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Net;
 using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chromium;
@@ -168,7 +167,7 @@ public class FilesAndBrowserStateTests : WebControlsTest
             using HttpResponseMessage response = await http.GetAsync(new Uri(link.GetDomProperty("href") ?? ""));
             codes.Add((int)response.StatusCode);
         }
-        Assert.That(codes, Is.EqualTo(new[] { (int)HttpStatusCode.OK, 301, 404, 500 }));
+        Assert.That(codes, Is.EqualTo(new[] { 200, 301, 404, 500 }));
     }
 
     [Test]
@@ -176,12 +175,12 @@ public class FilesAndBrowserStateTests : WebControlsTest
     {
         Assume.That(Driver, Is.InstanceOf<ChromiumDriver>(), "the location is set through the DevTools protocol of Chrome and Edge");
         var chromium = (ChromiumDriver)Driver;
-        chromium.ExecuteCdpCommand("Browser.grantPermissions", new Dictionary<string, object>
+        chromium.ExecuteCdpCommand("Browser.grantPermissions", new Dictionary<string, object?>
         {
             ["origin"] = "https://the-internet.herokuapp.com",
             ["permissions"] = new[] { "geolocation" },
         });
-        chromium.ExecuteCdpCommand("Emulation.setGeolocationOverride", new Dictionary<string, object>
+        chromium.ExecuteCdpCommand("Emulation.setGeolocationOverride", new Dictionary<string, object?>
         {
             ["latitude"] = 13.0827,
             ["longitude"] = 80.2707,
