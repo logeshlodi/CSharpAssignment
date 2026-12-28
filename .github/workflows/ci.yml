@@ -120,6 +120,14 @@ jobs:
         if: success() || failure()
         run: dotnet test Lesson06.NUnitFramework/Lesson06.NUnitFramework.csproj --configuration Release --no-build --filter "TestCategory=Browser" --logger "trx;LogFileName=nunit-framework.trx" --results-directory TestResults
 
+      - name: Lesson 9 - every common control on live practice sites (NUnit)
+        if: success() || failure()
+        run: dotnet test Lesson09.WebControls/Lesson09.WebControls.csproj --configuration Release --no-build --logger "trx;LogFileName=web-controls.trx" --logger "console;verbosity=normal" --results-directory TestResults
+
+      - name: Lesson 10 - the same kind of tests with xUnit
+        if: success() || failure()
+        run: dotnet test Lesson10.XunitWebControls/Lesson10.XunitWebControls.csproj --configuration Release --no-build --logger "trx;LogFileName=xunit-web-controls.trx" --logger "console;verbosity=normal" --results-directory TestResults
+
       - name: Upload reports, screenshots and logs
         if: always()
         uses: actions/upload-artifact@v7
@@ -127,6 +135,7 @@ jobs:
           name: browser-example-results
           path: |
             TestResults/
+            Lesson09.WebControls/bin/Release/net10.0/Screenshots/
             Lesson04.EcommerceTdd/bin/Release/net10.0/Reports/
             Lesson04.EcommerceTdd/bin/Release/net10.0/Screenshots/
             Lesson04.EcommerceTdd/bin/Release/net10.0/Logs/

@@ -59,6 +59,16 @@ without looking at the code.
 - Concepts: status codes, headers, typed bodies, JSON shape, auth, negative cases; fake handlers for errors and timeouts.
 - Try: add a PUT endpoint and its tests, including a 404.
 
+## Stage 9: every common control (lesson 9)
+- Read: `Lesson09.WebControls/Support/WebControlsTest.cs`, then the five test files in `Tests/` in order: inputs, pages and pop-ups, mouse and keyboard, tables and waits, files and browser state.
+- Concepts: `SelectElement` versus a React drop-down, `GetShadowRoot()`, frames, windows, `IAlert`, `Actions` (double-click, right-click, drag, keys, wheel), waiting for content that comes and goes, reading every page of a table, download folders, cookies and web storage, status codes with `HttpClient`, DevTools commands for location, browser preferences for notifications.
+- Try: run with `BROWSER=Firefox`; which tests are skipped (inconclusive), and why?
+- Try: add a test for the-internet's `/jqueryui/menu` (a menu with sub-menus).
+
+## Stage 10: the same with xUnit (lesson 10)
+- Read: `Lesson10.XunitWebControls/BrowserFixture.cs` and `WebControlsXunitTests.cs`; compare each attribute with lesson 9's NUnit version.
+- Try: move the browser into the test constructor and `Dispose`; what changes in speed and isolation?
+
 ## Stage 5: CI/CD and enterprise practices
 - Read: `.github/workflows/ci.yml`, `azure-pipelines.yml`, `.github/dependabot.yml`.
 - Try: fork the repo and open a pull request; watch both jobs; download the artifact.

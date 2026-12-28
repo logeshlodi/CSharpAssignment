@@ -9,4 +9,6 @@
   <Project Path="Lesson06.NUnitFramework/Lesson06.NUnitFramework.csproj" />
   <Project Path="Lesson07.ReqnrollBdd/Lesson07.ReqnrollBdd.csproj" />
   <Project Path="Lesson08.ApiTesting/Lesson08.ApiTesting.csproj" />
+  <Project Path="Lesson09.WebControls/Lesson09.WebControls.csproj" />
+  <Project Path="Lesson10.XunitWebControls/Lesson10.XunitWebControls.csproj" />
 </Solution>

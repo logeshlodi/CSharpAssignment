@@ -2,6 +2,8 @@
 
 ## Unreleased
 ### Added
+- Lesson 9 `Lesson09.WebControls` (NUnit): a test for every common web control (December 2026 coverage audit), on live practice sites: the-internet, Selenium's own test pages, jQuery UI's demos, demoqa and DataTables' demo. CI runs it in the browser job.
+- Lesson 10 `Lesson10.XunitWebControls`: the same kind of tests with xUnit v3 (`[Fact]`, `[Theory]`, `IClassFixture`, `ITestOutputHelper`), to compare with NUnit. `xunit.v3` and `xunit.runner.visualstudio` added to `Directory.Packages.props`.
 - Lesson 5 `Lesson05.CSharpBasics.Tests`: C# for testers as NUnit tests (types, strings, LINQ, OOP, records, pattern matching, exceptions, async).
 - Lesson 5.5 `DelegatesAndRegexTests`: delegates, `Func`, `Action`, events and regular expressions, from the topic list of the Udemy course "Selenium WebDriver Masterclass with C#"; the code is new.
 - `docs/topic-finder.md`: every topic and where to find it.

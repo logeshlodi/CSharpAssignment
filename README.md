@@ -20,6 +20,8 @@ tests. Each lesson builds on the one before, so work through them in order.
 | 6 | `Lesson06.NUnitFramework` | NUnit in depth (`TestCase`, `TestCaseSource` from CSV, `Combinatorial`, `Retry`, `DependsOnTest`, `Assume`, multiple-assert scopes) and a UI framework: base test, screenshot attached on failure, page objects, smoke and sanity categories, parallel runs | NUnit |
 | 7 | `Lesson07.ReqnrollBdd` | BDD with Reqnroll (SpecFlow's successor): Background, Rule, Scenario Outline, data tables, context injection, tagged hooks | Reqnroll + NUnit |
 | 8 | `Lesson08.ApiTesting` | API tests with `HttpClient` and `System.Text.Json` against an in-memory ASP.NET Core API: status codes, headers, typed bodies, JSON shape, auth, negative cases, retries and timeouts with fake handlers | NUnit |
+| 9 | `Lesson09.WebControls` | Every common web control on live practice sites: text fields, text area, buttons, links, drop-downs (select, multi-select, React), check boxes, radios, slider, alerts, nested frames, a field in a frame, windows and tabs, Shadow DOM, modal, tooltip, double-click, right-click, hover, drag and drop, keys, infinite scroll, sorting, a table in pages, date picker, waits, upload, download, login form, HTTP Basic login, cookies, web storage, screenshots, broken images and links, location, notifications | NUnit |
+| 10 | `Lesson10.XunitWebControls` | The same kind of tests with xUnit v3: `[Fact]`, `[Theory]` with `[InlineData]`, a class fixture that shares one browser, `ITestOutputHelper` | xUnit |
 
 Looking for one thing? [docs/topic-finder.md](docs/topic-finder.md) lists every topic and where it is.
 
@@ -57,6 +59,10 @@ learn-selenium-csharp/
 ├── Lesson06.NUnitFramework/         # 6. NUnit features + base test, page objects, local Site/ and Data/
 ├── Lesson07.ReqnrollBdd/            # 7. Features/*.feature, Steps/, Domain/ShoppingCart.cs
 ├── Lesson08.ApiTesting/             # 8. PracticeApi (in-memory) and HttpClient tests
+├── Lesson09.WebControls/            # 9. every common control on live practice sites (NUnit)
+│   ├── Support/                     #    Browser (BROWSER / HEADLESS) and the base test
+│   └── Tests/                       #    inputs, pop-ups, mouse and keyboard, tables and waits, files and browser state
+├── Lesson10.XunitWebControls/       # 10. the same kind of tests with xUnit
 ├── Lesson04.EcommerceTdd/           # 4. POM framework (NUnit)
 │   ├── Pages/                       #    page objects
 │   ├── Tests/                       #    the checkout test
@@ -104,6 +110,10 @@ dotnet test Lesson06.NUnitFramework/Lesson06.NUnitFramework.csproj --filter "Tes
 dotnet test Lesson06.NUnitFramework/Lesson06.NUnitFramework.csproj --filter "TestCategory=Smoke"
 dotnet test Lesson07.ReqnrollBdd/Lesson07.ReqnrollBdd.csproj
 dotnet test Lesson08.ApiTesting/Lesson08.ApiTesting.csproj
+
+# 9 and 10: every common control, on live practice sites (needs Chrome and the internet)
+dotnet test Lesson09.WebControls/Lesson09.WebControls.csproj
+dotnet test Lesson10.XunitWebControls/Lesson10.XunitWebControls.csproj
 
 # Everything
 dotnet test learn-selenium-csharp.slnx
