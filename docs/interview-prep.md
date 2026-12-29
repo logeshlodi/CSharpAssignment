@@ -5,6 +5,60 @@ check the short answer and the code it points to. Official references are at the
 
 ---
 
+## How to explain this repo in an interview
+
+**Two-minute answer**
+
+"This is my Selenium with C# learning repository. It began as four assignments I wrote while taking a Udemy course in
+2023, and I modernized it in December 2026 from .NET 6 to .NET 10 LTS, then added six more lessons. It uses
+Selenium WebDriver 4.55.0, MSTest 4.5.3, NUnit 5.0.0, xUnit v3 3.2.2, Reqnroll 3.3.4, ExtentReports 5.0.4 and
+NLog 6.2.2. There are ten lesson projects in one `.slnx` solution, in learning order: OOP with unit tests, a form,
+the Actions class, a Page Object checkout framework, C# basics as tests, NUnit in depth, BDD with Reqnroll, API tests
+against an in-memory ASP.NET Core API, every common web control, and the same tests in xUnit. Locally I run
+`dotnet test learn-selenium-csharp.slnx`. GitHub Actions builds on Ubuntu and Windows with warnings as errors, runs
+the unit, BDD and API lessons, then runs the browser lessons headless in Chrome. It also runs every Monday to catch
+practice sites that change. It shows I can structure a .NET test solution the way teams do and keep secrets out of it."
+
+**Design choices and why**
+
+- **`Directory.Packages.props` (Central Package Management).** Every NuGet version lives in one file. The 2023
+  projects mixed Selenium 4.8.2 and 4.9.0. Trade-off: a project that needs another version must say so
+  (`Lesson07.ReqnrollBdd` uses `VersionOverride` to stay on NUnit 4, which Reqnroll is tested with).
+- **Layered configuration in `Lesson04.EcommerceTdd/Utilities/TestSettings.cs`.** `appsettings.json`, then a
+  git-ignored `appsettings.local.json`, then `ECOM_` environment variables. CI can override anything without a code change.
+- **`WebDriverFactory` with no implicit wait.** Chrome, Firefox or Edge, headless or not, and only explicit waits in
+  `WaitUtils`. Trade-off: every wait is written, but timing is predictable.
+- **`Lesson06.NUnitFramework/Support/BaseUiTest.cs`.** A fresh browser per test and a screenshot attached on failure,
+  so `[Parallelizable(ParallelScope.All)]` is safe. Trade-off: a base class couples the fixtures to it.
+- **`Data/TestData.cs` overrides `ToString`.** The password never ends up in a log or report.
+- **A pin for `System.Drawing.Common` 10.0.16.** ExtentReports 5 pulls version 5.0.0 indirectly, which has a
+  critical advisory. Trade-off: the pin must be watched until ExtentReports drops that dependency.
+
+**One problem I solved**
+
+- **Situation:** the 2023 checkout test had a personal login hard-coded and wrote reports to absolute paths.
+- **Task:** make it run on any machine and in CI with no secret at all.
+- **Action:** settings moved to `TestSettings` and `ECOM_` variables, and with no `Email` and `Password` the test
+  registers a throwaway customer through a new `RegisterPage`. Reports went to the output folder.
+- **Result:** register, search, cart, checkout and order verified in headless Chrome on GitHub Actions
+  (`docs/validation-report.md`).
+
+**Follow-up questions to expect**
+
+1. *Why one solution with many projects?* Each lesson builds and runs on its own, in order. `learn-selenium-csharp.slnx` lists them.
+2. *NUnit or xUnit?* NUnit has richer attributes (`TestCaseSource`, `Retry`, categories); xUnit creates a new class per test and shares state through fixtures. Compare `Lesson06` and `Lesson10`.
+3. *Why Reqnroll and not SpecFlow?* Reqnroll is SpecFlow's open-source successor. See `Lesson07.ReqnrollBdd/Features`.
+4. *How do you test an API without a live server?* `Microsoft.AspNetCore.TestHost` runs the API in memory (`Lesson08.ApiTesting`).
+5. *How do drivers get installed?* Selenium Manager downloads the matching driver the first time a test runs.
+
+**If they ask what you would improve**
+
+- Add Firefox and Edge to the CI browser job; the factories already support them.
+- A Selenium Grid in Docker and a `RemoteWebDriver` option in the factory.
+- A Playwright for .NET version of the checkout, for comparison.
+
+---
+
 ## 1. C# and object-oriented programming (assignment 1)
 
 **Beginner**

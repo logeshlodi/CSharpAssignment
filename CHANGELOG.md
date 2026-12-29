@@ -23,6 +23,10 @@
 - Docs file names are lowercase kebab-case (`docs/learning-roadmap.md`, `docs/interview-prep.md`, ...); `file_upload.au3` → `file-upload.au3`.
 - Same tests, same sites, same assertions and printed output.
 
+### Interview notes (December 29, 2026)
+
+- Added "How to explain this repo in an interview" to `docs/interview-prep.md`: a two-minute answer, design choices and their trade-offs, one problem solved (the checkout test no longer needs a hard-coded login), follow-up questions and what to improve next. The README links it.
+
 ## 2026-12 - Live-site fixes
 - Every browser example still runs against its live practice site (DEMOQA, the-internet, jQuery UI, Tricentis Demo Web Shop); no site had to move.
 - Assignment 3 copy/paste: removes adverts, scrolls into view and retries the chords until the paste lands, because the live run sometimes lost the paste.
