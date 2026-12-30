@@ -22,7 +22,7 @@
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <!-- Lesson 10: the same kind of tests with xUnit v3, to compare with NUnit. -->
     <PackageVersion Include="xunit.v3" Version="3.2.2" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
     <!-- Lesson 7: BDD with Reqnroll, the open-source successor of SpecFlow. -->
     <PackageVersion Include="Reqnroll.NUnit" Version="3.3.4" />
     <!-- Lesson 8: an in-memory web server for API tests. -->
