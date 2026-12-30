@@ -196,6 +196,7 @@ These folders are git-ignored. In CI they are uploaded as the `browser-example-r
 ## Learning roadmap and interview preparation
 - [docs/learning-roadmap.md](docs/learning-roadmap.md): the order to study, with what to try next.
 - [docs/interview-prep.md](docs/interview-prep.md): beginner to advanced questions per topic, scenarios, mistakes and trade-offs.
+- [How to explain this repo in an interview](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview): a two-minute answer, design choices, one problem solved, follow-up questions and what to improve.
 - [docs/enterprise-notes.md](docs/enterprise-notes.md): why teams use each approach, and when not to.
 - [docs/migration-notes.md](docs/migration-notes.md): what changed from the 2023 version.
 - [docs/validation-report.md](docs/validation-report.md): scores, file-by-file review, dependency and risk reports.
